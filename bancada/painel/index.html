@@ -3,151 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel de Tarefas da Semana</title>
-  <link rel="stylesheet" href="../../style.css">
+  <title>Painel de tarefas da semana</title>
+  <meta name="description" content="Painel com as tarefas da semana, resumo por situação e filtro para ver só o que importa agora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --destaque: #b4552d;
+      --destaque-escuro: #8f3f1e;
+      --apoio: #5f7a55;
+      --fundo: #f3ece2;
+      --papel: #fbf7f1;
+      --texto: #3a2b22;
+      --texto-suave: #6f5d51;
+      --linha: #d6c7b6;
+      --pendente: #b4552d;
+      --andamento: #a9791c;
+      --concluida: #5f7a55;
+      --fonte-titulo: 'Fraunces', Georgia, serif;
+      --fonte-texto: 'IBM Plex Sans', system-ui, sans-serif;
+      --raio: 28px;
+      --raio-pequeno: 18px;
+      --sombra: 0 14px 30px -12px rgba(90, 50, 25, 0.28);
+      --sombra-botao: 0 10px 20px -8px rgba(180, 85, 45, 0.6);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--fonte-texto);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--texto);
+      background: var(--fundo);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .mancha {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .mancha-a { width: 340px; height: 340px; background: #e8b48f; top: -90px; right: -80px; }
+    .mancha-b { width: 300px; height: 300px; background: #b9c9a8; bottom: 8%; left: -110px; }
+    .mancha-c { width: 220px; height: 220px; background: #f0d9a6; bottom: -60px; right: 12%; }
+
+    .pagina {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, 100% - 32px);
+      margin: 0 auto;
+      padding: 88px 0 32px;
+    }
+
+    .topo {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      z-index: 5;
+      width: min(1040px, 100% - 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 20px;
+      border-radius: 999px;
+      background: rgba(251, 247, 241, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--linha);
+      animation: entrar 0.6s ease both;
+    }
+    .topo-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.1rem; }
+    .topo-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--destaque);
+      color: var(--papel);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--sombra-botao);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .topo-link:hover { background: var(--destaque-escuro); transform: translateY(-1px); }
+
+    h1, h2 { font-family: var(--fonte-titulo); line-height: 1.15; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); max-width: 14ch; }
+    h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+    h1::after, h2.titulo-secao::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--destaque);
+      margin-top: 14px;
+    }
+
+    .abertura {
+      display: grid;
+      gap: 28px;
+      margin-bottom: 40px;
+      animation: entrar 0.7s 0.1s ease both;
+    }
+    .abertura-texto p { margin-top: 18px; max-width: 46ch; color: var(--texto-suave); font-size: 1.1rem; }
+
+    .botao-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
+      margin-top: 24px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--destaque);
+      color: var(--papel);
+      font: 600 1rem var(--fonte-texto);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--sombra-botao);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .botao-principal:hover { background: var(--destaque-escuro); transform: translateY(-2px); }
+
+    .resumo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      animation: entrar 0.7s 0.25s ease both;
+    }
+    .contador {
+      background: var(--papel);
+      border-radius: var(--raio);
+      padding: 20px;
+      box-shadow: var(--sombra);
+    }
+    .contador:nth-child(1) { border-radius: var(--raio) var(--raio) 8px var(--raio); }
+    .contador:nth-child(4) { border-radius: 8px var(--raio) var(--raio) var(--raio); }
+    .numero { display: block; font-family: var(--fonte-titulo); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--destaque); }
+    .rotulo { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--linha); color: var(--texto-suave); font-size: 0.95rem; }
+
+    .quadro {
+      background: rgba(251, 247, 241, 0.7);
+      border: 1px solid var(--linha);
+      border-radius: 36px;
+      padding: 24px 16px;
+      animation: entrar 0.7s 0.4s ease both;
+    }
+    .quadro-cabeca { display: grid; gap: 18px; margin-bottom: 24px; padding: 0 4px; }
+
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+    .botao-filtro {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--linha);
+      background: var(--papel);
+      color: var(--texto);
+      font: 500 1rem var(--fonte-texto);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .botao-filtro:hover { border-color: var(--destaque); color: var(--destaque-escuro); }
+    .botao-filtro.ativo { background: var(--destaque); border-color: var(--destaque); color: var(--papel); }
+
+    .botao-filtro:focus-visible, .botao-principal:focus-visible, .topo-link:focus-visible {
+      outline: 3px solid var(--apoio);
+      outline-offset: 3px;
+    }
+
+    .lista { display: grid; gap: 16px; }
+    .tarefa {
+      background: var(--papel);
+      border-radius: var(--raio-pequeno) var(--raio) var(--raio-pequeno) var(--raio);
+      padding: 22px;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s;
+    }
+    .tarefa:hover { transform: translateY(-3px); }
+    .tarefa-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .dia { font-weight: 600; font-size: 0.95rem; color: var(--texto-suave); }
+    .situacao { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 500; }
+    .situacao::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cor); }
+    .situacao-pendente { --cor: var(--pendente); }
+    .situacao-andamento { --cor: var(--andamento); }
+    .situacao-concluida { --cor: var(--concluida); }
+    .tarefa p { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--linha); color: var(--texto-suave); }
+    .tarefa.feita h2 { text-decoration: line-through; text-decoration-color: var(--linha); }
+
+    .vazio { padding: 24px; text-align: center; color: var(--texto-suave); }
+
+    a { color: var(--destaque-escuro); }
+    a:hover { color: var(--destaque); }
+    .topo-link, .topo-link:hover, .botao-principal, .botao-principal:hover { color: var(--papel); }
+
+    .rodape { position: relative; z-index: 1; width: min(1040px, 100% - 32px); margin: 0 auto; padding: 20px 4px 40px; border-top: 1px dashed var(--linha); font-size: 0.95rem; color: var(--texto-suave); }
+
+    .nota { margin-top: 28px; font-size: 0.95rem; color: var(--texto-suave); }
+
+    @keyframes entrar {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (min-width: 720px) {
+      .pagina { padding-top: 120px; }
+      .abertura { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 48px; }
+      .resumo { gap: 18px; }
+      .quadro { padding: 36px; }
+      .quadro-cabeca { grid-template-columns: 1fr auto; align-items: end; }
+      .lista { grid-template-columns: 1fr 1fr; }
+      .tarefa:nth-child(even) { margin-top: 20px; }
+      .vazio { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Topo fixo em cápsula -->
-  <header class="topo-capsula revelar">
-    <h1>Painel de Tarefas</h1>
-    <p>Gerencie suas atividades da semana</p>
+  <div class="mancha mancha-a" aria-hidden="true"></div>
+  <div class="mancha mancha-b" aria-hidden="true"></div>
+  <div class="mancha mancha-c" aria-hidden="true"></div>
+
+  <header class="topo">
+    <span class="topo-nome">Semana de trabalho</span>
+    <a class="topo-link" href="#quadro">Ver tarefas</a>
   </header>
 
-  <!-- Seção de resumo no topo -->
-  <section class="resumo-topo revelar">
-    <div class="contador">
-      <span class="numero">4</span>
-      <span class="rotulo">tarefas</span>
-    </div>
-    <div class="contador">
-      <span class="numero">2</span>
-      <span class="rotulo">pendentes</span>
-    </div>
-    <div class="contador">
-      <span class="numero">1</span>
-      <span class="rotulo">em andamento</span>
-    </div>
-    <div class="contador">
-      <span class="numero">1</span>
-      <span class="rotulo">concluídas</span>
-    </div>
-  </section>
+  <main class="pagina">
+    <section class="abertura">
+      <div class="abertura-texto">
+        <h1>O que falta fazer nesta semana</h1>
+        <p>Cinco tarefas de exemplo, separadas por situação. Escolha um filtro e a lista mostra só o que você quer ver.</p>
+        <a class="botao-principal" href="#quadro">Ver a lista</a>
+      </div>
 
-  <!-- Seção de filtros -->
-  <section class="filtro-situacao revelar">
-    <button class="botao-filtro ativo" data-situacao="todas">Todas</button>
-    <button class="botao-filtro" data-situacao="pendente">Pendente</button>
-    <button class="botao-filtro" data-situacao="andamento">Em Andamento</button>
-    <button class="botao-filtro" data-situacao="concluida">Concluída</button>
-  </section>
+      <div class="resumo" aria-label="Resumo das tarefas">
+        <div class="contador"><span class="numero" id="total">0</span><span class="rotulo">tarefas na semana</span></div>
+        <div class="contador"><span class="numero" id="pendentes">0</span><span class="rotulo">para começar</span></div>
+        <div class="contador"><span class="numero" id="andamento">0</span><span class="rotulo">em andamento</span></div>
+        <div class="contador"><span class="numero" id="concluidas">0</span><span class="rotulo">concluídas</span></div>
+      </div>
+    </section>
 
-  <!-- Lista de tarefas -->
-  <section class="lista-tarefas revelar">
-    <article class="tarefa" data-situacao="pendente">
-      <h2 class="titulo-tarefa">Preparar apresentação do projeto</h2>
-      <p class="descricao-tarefa">Criar slides e revisar conteúdo para a reunião com o cliente.</p>
-      <p class="data-tarefa">Data: 15/06/2023</p>
-    </article>
-    <article class="tarefa" data-situacao="andamento">
-      <h2 class="titulo-tarefa">Desenvolver protótipo</h2>
-      <p class="descricao-tarefa">Criar wireframes e protótipos interativos para a nova funcionalidade.</p>
-      <p class="data-tarefa">Data: 14/06/2023</p>
-    </article>
-    <article class="tarefa" data-situacao="concluida">
-      <h2 class="titulo-tarefa">Reunião com equipe</h2>
-      <p class="descricao-tarefa">Discutir progresso do projeto e definir próximos passos.</p>
-      <p class="data-tarefa">Data: 13/06/2023</p>
-    </article>
-    <article class="tarefa" data-situacao="pendente">
-      <h2 class="titulo-tarefa">Atualizar documentação</h2>
-      <p class="descricao-tarefa">Revisar e atualizar a documentação técnica do sistema.</p>
-      <p class="data-tarefa">Data: 16/06/2023</p>
-    </article>
-  </section>
-
-  <!-- Rodapé -->
-  <footer class="rodape revelar">
-    <p>&copy; 2023 Cactos & Cia. Todos os direitos reservados.</p>
+    <section class="quadro" id="quadro">
+      <div class="quadro-cabeca">
+        <h2 class="titulo-secao">Lista da semana</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por situação">
+          <button class="botao-filtro ativo" type="button" data-situacao="todas" aria-pressed="true">Todas</button>
+          <button class="botao-filtro" type="button" data-situacao="pendente" aria-pressed="false">Pendentes</button>
+          <button class="botao-filtro" type="button" data-situacao="andamento" aria-pressed="false">Em andamento</button>
+          <button class="botao-filtro" type="button" data-situacao="concluida" aria-pressed="false">Concluídas</button>
+        </div>
+      </div>
+      <div class="lista" id="lista" aria-live="polite"></div>
+      <p class="nota">Os dados são de exemplo e ficam só nesta página.</p>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Painel de exemplo feito com HTML, CSS e JavaScript simples.</p>
   </footer>
 
   <script>
-    // Dados de exemplo de tarefas da semana
+    const rotulos = { pendente: 'Pendente', andamento: 'Em andamento', concluida: 'Concluída' };
+
     const tarefas = [
-      { id: 1, titulo: "Preparar apresentação do projeto", descricao: "Criar slides e revisar conteúdo para a reunião com o cliente.", situacao: "pendente", data: "15/06/2023" },
-      { id: 2, titulo: "Desenvolver protótipo", descricao: "Criar wireframes e protótipos interativos para a nova funcionalidade.", situacao: "andamento", data: "14/06/2023" },
-      { id: 3, titulo: "Reunião com equipe", descricao: "Discutir progresso do projeto e definir próximos passos.", situacao: "concluida", data: "13/06/2023" },
-      { id: 4, titulo: "Atualizar documentação", descricao: "Revisar e atualizar a documentação técnica do sistema.", situacao: "pendente", data: "16/06/2023" }
+      { titulo: 'Fechar o orçamento do cliente', descricao: 'Conferir os valores com o fornecedor e mandar a proposta final.', situacao: 'pendente', dia: 'Segunda' },
+      { titulo: 'Montar o protótipo da tela inicial', descricao: 'Desenhar a tela no papel e depois passar para o navegador.', situacao: 'andamento', dia: 'Terça' },
+      { titulo: 'Reunião de alinhamento', descricao: 'Combinar as prioridades da semana com a equipe.', situacao: 'concluida', dia: 'Segunda' },
+      { titulo: 'Atualizar a documentação', descricao: 'Revisar o passo a passo de instalação e corrigir o que mudou.', situacao: 'pendente', dia: 'Quinta' },
+      { titulo: 'Testar o site no celular', descricao: 'Abrir as páginas em duas telas pequenas e anotar o que quebrar.', situacao: 'andamento', dia: 'Sexta' }
     ];
 
-    // Função para renderizar as tarefas
-    function renderizarTarefas(tarefasFiltradas) {
-      const container = document.querySelector('.lista-tarefas');
-      container.innerHTML = '';
+    const lista = document.getElementById('lista');
 
-      tarefasFiltradas.forEach(tarefa => {
-        const tarefaElement = document.createElement('article');
-        tarefaElement.className = `tarefa`;
-        tarefaElement.dataset.situacao = tarefa.situacao;
+    function criar(tag, classe, texto) {
+      const el = document.createElement(tag);
+      if (classe) el.className = classe;
+      if (texto) el.textContent = texto;
+      return el;
+    }
 
-        tarefaElement.innerHTML = `
-          <h2 class="titulo-tarefa">${tarefa.titulo}</h2>
-          <p class="descricao-tarefa">${tarefa.descricao}</p>
-          <p class="data-tarefa">Data: ${tarefa.data}</p>
-        `;
+    function renderizar(situacao) {
+      lista.replaceChildren();
+      const visiveis = tarefas.filter(t => situacao === 'todas' || t.situacao === situacao);
 
-        container.appendChild(tarefaElement);
+      if (visiveis.length === 0) {
+        lista.appendChild(criar('p', 'vazio', 'Nenhuma tarefa nesta situação.'));
+        return;
+      }
+
+      visiveis.forEach(t => {
+        const cartao = criar('article', 'tarefa' + (t.situacao === 'concluida' ? ' feita' : ''));
+        const topo = criar('div', 'tarefa-topo');
+        topo.appendChild(criar('span', 'dia', t.dia));
+        topo.appendChild(criar('span', 'situacao situacao-' + t.situacao, rotulos[t.situacao]));
+        cartao.appendChild(topo);
+        cartao.appendChild(criar('h2', '', t.titulo));
+        cartao.appendChild(criar('p', '', t.descricao));
+        lista.appendChild(cartao);
       });
     }
 
-    // Função para atualizar o resumo no topo
     function atualizarResumo() {
-      const total = tarefas.length;
-      const pendentes = tarefas.filter(t => t.situacao === 'pendente').length;
-      const andamento = tarefas.filter(t => t.situacao === 'andamento').length;
-      const concluidas = tarefas.filter(t => t.situacao === 'concluida').length;
-
-      document.querySelector('.resumo-topo .contador:nth-child(1) .numero').textContent = total;
-      document.querySelector('.resumo-topo .contador:nth-child(2) .numero').textContent = pendentes;
-      document.querySelector('.resumo-topo .contador:nth-child(3) .numero').textContent = andamento;
-      document.querySelector('.resumo-topo .contador:nth-child(4) .numero').textContent = concluidas;
+      const contar = s => tarefas.filter(t => t.situacao === s).length;
+      document.getElementById('total').textContent = tarefas.length;
+      document.getElementById('pendentes').textContent = contar('pendente');
+      document.getElementById('andamento').textContent = contar('andamento');
+      document.getElementById('concluidas').textContent = contar('concluida');
     }
 
-    // Filtragem por situação
-    document.querySelectorAll('.botao-filtro').forEach(botao => {
+    const botoes = document.querySelectorAll('.botao-filtro');
+    botoes.forEach(botao => {
       botao.addEventListener('click', () => {
-        // Remove classe ativo de todos os botões
-        document.querySelectorAll('.botao-filtro').forEach(b => b.classList.remove('ativo'));
-        // Adiciona classe ativo ao botão clicado
-        botao.classList.add('ativo');
-
-        const situacao = botao.dataset.situacao;
-
-        if (situacao === 'todas') {
-          renderizarTarefas(tarefas);
-        } else {
-          const tarefasFiltradas = tarefas.filter(tarefa => tarefa.situacao === situacao);
-          renderizarTarefas(tarefasFiltradas);
-        }
+        botoes.forEach(b => {
+          b.classList.toggle('ativo', b === botao);
+          b.setAttribute('aria-pressed', b === botao ? 'true' : 'false');
+        });
+        renderizar(botao.dataset.situacao);
       });
     });
 
-    // Inicializa a página com todas as tarefas
-    renderizarTarefas(tarefas);
     atualizarResumo();
-
-    // Ativar revelação ao rolar
-    document.addEventListener('DOMContentLoaded', () => {
-      const revelaveis = document.querySelectorAll('.revelar');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revelado');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      revelaveis.forEach(el => observer.observe(el));
-    });
+    renderizar('todas');
   </script>
 </body>
 </html>
