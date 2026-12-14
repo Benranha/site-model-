@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espinho Verde | Cactos e Suculentas de Manaus</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="pagina-cactos">
+  <header>
+    <nav>
+      <a href="#inicio">Espinho Verde</a>
+      <a href="#mudas">Mudas</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="secao-abertura" id="inicio">
+      <h1>Cactos e suculentas com a alma da Amazônia</h1>
+      <p>Mudas cultivadas com cuidado em Manaus, adaptadas ao clima úmido e ao seu espaço, seja ele interno ou externo.</p>
+      <a href="#mudas" class="botao-principal">Ver mudas disponíveis</a>
+    </section>
+
+    <section class="secao-mudas" id="mudas">
+      <h2>Mudas para levar para casa</h2>
+      <div class="mudas-grid">
+        <article class="muda-card">
+          <h3>Echinopsis subdenudata</h3>
+          <p>Cacto de flores grandes e delicadas, ideal para ambientes com luz indireta. Altura média de 10 cm.</p>
+          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Echinopsis subdenudata" class="botao-whatsapp">Pedir pelo WhatsApp</a>
+        </article>
+        <article class="muda-card">
+          <h3>Graptopetalum paraguayense</h3>
+          <p>Suculenta com folhas prateadas que ganham tons de rosa ao sol. Perfecta para vasos suspensos.</p>
+          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Graptopetalum paraguayense" class="botao-whatsapp">Pedir pelo WhatsApp</a>
+        </article>
+        <article class="muda-card">
+          <h3>Mammillaria elongata</h3>
+          <p>Cacto pequeno, de crescimento rápido, com espinhos suaves e flores rosa-claro na primavera.</p>
+          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Mammillaria elongata" class="botao-whatsapp">Pedir pelo WhatsApp</a>
+        </article>
+        <article class="muda-card">
+          <h3>Senecio rowleyanus</h3>
+          <p>Conhecida como "pé de bolas", tem folhas esféricas verdes que lembram pingos d'água. Muito decorativa.</p>
+          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Senecio rowleyanus" class="botao-whatsapp">Pedir pelo WhatsApp</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-cuidados" id="cuidados">
+      <h2>Cuidados simples para plantas felizes</h2>
+      <div class="cuidados-lista">
+        <div class="cuidado-item">
+          <h3>Luz</h3>
+          <p>A maioria dos cactos prefere luz indireta ou sol da manhã. Suculentas como a Graptopetalum apreciam algumas horas de sol direto, mas evite o sol forte do meio-dia.</p>
+        </div>
+        <div class="cuidado-item">
+          <h3>Rega</h3>
+          <p>Regue apenas quando a terra estiver completamente seca. No inverno, espere mais tempo entre as regas. Melhor regar menos do que excesso.</p>
+        </div>
+        <div class="cuidado-item">
+          <h3>Vaso e terra</h3>
+          <p>Use vasos com furos de drenagem e terra específica para suculentas. Uma mistura com areia grossa ou perlita ajuda a evitar apodrecimento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-contato" id="contato">
+      <h2>Levar uma planta para casa</h2>
+      <p>As mudas estão prontas para transplantar. Escolha a que combina com seu espaço e leve um pouco da natureza para perto de você.</p>
+      <a href="https://wa.me/5592999999999?text=Olá, quero saber mais sobre as mudas" class="botao-whatsapp">Falar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Espinho Verde | Cactos e suculentas de Manaus</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.secao-abertura, .secao-mudas, .secao-cuidados, .secao-contato').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
