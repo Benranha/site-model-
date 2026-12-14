@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Tarefas da Semana</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Topo fixo em cápsula -->
+  <header class="topo-capsula revelar">
+    <h1>Painel de Tarefas</h1>
+    <p>Gerencie suas atividades da semana</p>
+  </header>
+
+  <!-- Seção de resumo no topo -->
+  <section class="resumo-topo revelar">
+    <div class="contador">
+      <span class="numero">4</span>
+      <span class="rotulo">tarefas</span>
+    </div>
+    <div class="contador">
+      <span class="numero">2</span>
+      <span class="rotulo">pendentes</span>
+    </div>
+    <div class="contador">
+      <span class="numero">1</span>
+      <span class="rotulo">em andamento</span>
+    </div>
+    <div class="contador">
+      <span class="numero">1</span>
+      <span class="rotulo">concluídas</span>
+    </div>
+  </section>
+
+  <!-- Seção de filtros -->
+  <section class="filtro-situacao revelar">
+    <button class="botao-filtro ativo" data-situacao="todas">Todas</button>
+    <button class="botao-filtro" data-situacao="pendente">Pendente</button>
+    <button class="botao-filtro" data-situacao="andamento">Em Andamento</button>
+    <button class="botao-filtro" data-situacao="concluida">Concluída</button>
+  </section>
+
+  <!-- Lista de tarefas -->
+  <section class="lista-tarefas revelar">
+    <article class="tarefa" data-situacao="pendente">
+      <h2 class="titulo-tarefa">Preparar apresentação do projeto</h2>
+      <p class="descricao-tarefa">Criar slides e revisar conteúdo para a reunião com o cliente.</p>
+      <p class="data-tarefa">Data: 15/06/2023</p>
+    </article>
+    <article class="tarefa" data-situacao="andamento">
+      <h2 class="titulo-tarefa">Desenvolver protótipo</h2>
+      <p class="descricao-tarefa">Criar wireframes e protótipos interativos para a nova funcionalidade.</p>
+      <p class="data-tarefa">Data: 14/06/2023</p>
+    </article>
+    <article class="tarefa" data-situacao="concluida">
+      <h2 class="titulo-tarefa">Reunião com equipe</h2>
+      <p class="descricao-tarefa">Discutir progresso do projeto e definir próximos passos.</p>
+      <p class="data-tarefa">Data: 13/06/2023</p>
+    </article>
+    <article class="tarefa" data-situacao="pendente">
+      <h2 class="titulo-tarefa">Atualizar documentação</h2>
+      <p class="descricao-tarefa">Revisar e atualizar a documentação técnica do sistema.</p>
+      <p class="data-tarefa">Data: 16/06/2023</p>
+    </article>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="rodape revelar">
+    <p>&copy; 2023 Cactos & Cia. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Dados de exemplo de tarefas da semana
+    const tarefas = [
+      { id: 1, titulo: "Preparar apresentação do projeto", descricao: "Criar slides e revisar conteúdo para a reunião com o cliente.", situacao: "pendente", data: "15/06/2023" },
+      { id: 2, titulo: "Desenvolver protótipo", descricao: "Criar wireframes e protótipos interativos para a nova funcionalidade.", situacao: "andamento", data: "14/06/2023" },
+      { id: 3, titulo: "Reunião com equipe", descricao: "Discutir progresso do projeto e definir próximos passos.", situacao: "concluida", data: "13/06/2023" },
+      { id: 4, titulo: "Atualizar documentação", descricao: "Revisar e atualizar a documentação técnica do sistema.", situacao: "pendente", data: "16/06/2023" }
+    ];
+
+    // Função para renderizar as tarefas
+    function renderizarTarefas(tarefasFiltradas) {
+      const container = document.querySelector('.lista-tarefas');
+      container.innerHTML = '';
+
+      tarefasFiltradas.forEach(tarefa => {
+        const tarefaElement = document.createElement('article');
+        tarefaElement.className = `tarefa`;
+        tarefaElement.dataset.situacao = tarefa.situacao;
+
+        tarefaElement.innerHTML = `
+          <h2 class="titulo-tarefa">${tarefa.titulo}</h2>
+          <p class="descricao-tarefa">${tarefa.descricao}</p>
+          <p class="data-tarefa">Data: ${tarefa.data}</p>
+        `;
+
+        container.appendChild(tarefaElement);
+      });
+    }
+
+    // Função para atualizar o resumo no topo
+    function atualizarResumo() {
+      const total = tarefas.length;
+      const pendentes = tarefas.filter(t => t.situacao === 'pendente').length;
+      const andamento = tarefas.filter(t => t.situacao === 'andamento').length;
+      const concluidas = tarefas.filter(t => t.situacao === 'concluida').length;
+
+      document.querySelector('.resumo-topo .contador:nth-child(1) .numero').textContent = total;
+      document.querySelector('.resumo-topo .contador:nth-child(2) .numero').textContent = pendentes;
+      document.querySelector('.resumo-topo .contador:nth-child(3) .numero').textContent = andamento;
+      document.querySelector('.resumo-topo .contador:nth-child(4) .numero').textContent = concluidas;
+    }
+
+    // Filtragem por situação
+    document.querySelectorAll('.botao-filtro').forEach(botao => {
+      botao.addEventListener('click', () => {
+        // Remove classe ativo de todos os botões
+        document.querySelectorAll('.botao-filtro').forEach(b => b.classList.remove('ativo'));
+        // Adiciona classe ativo ao botão clicado
+        botao.classList.add('ativo');
+
+        const situacao = botao.dataset.situacao;
+
+        if (situacao === 'todas') {
+          renderizarTarefas(tarefas);
+        } else {
+          const tarefasFiltradas = tarefas.filter(tarefa => tarefa.situacao === situacao);
+          renderizarTarefas(tarefasFiltradas);
+        }
+      });
+    });
+
+    // Inicializa a página com todas as tarefas
+    renderizarTarefas(tarefas);
+    atualizarResumo();
+
+    // Ativar revelação ao rolar
+    document.addEventListener('DOMContentLoaded', () => {
+      const revelaveis = document.querySelectorAll('.revelar');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revelado');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revelaveis.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
