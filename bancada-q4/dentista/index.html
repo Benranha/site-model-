@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultório odontológico de bairro em Manaus: limpeza, restauração, clareamento e mais. Agende pelo WhatsApp.">
+  <title>Consultório Odontológico [CONFIRMAR nome] em Manaus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cor-destaque: #0e7c6b;
+      --cor-destaque-forte: #0a5c50;
+      --cor-apoio: #d9a441;
+      --cor-fundo: #f6f4ef;
+      --cor-superficie: #fffdf8;
+      --cor-texto: #26332f;
+      --cor-texto-suave: #55645f;
+      --cor-borda: #e3ded2;
+      --rao-grande: 28px;
+      --rao-media: 18px;
+      --rao-pill: 999px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 40px;
+      --space-6: 64px;
+      --fonte-titulo: "Fraunces", serif;
+      --fonte-texto: "Plus Jakarta Sans", sans-serif;
+      --sombra-suave: 0 10px 30px rgba(14, 124, 107, 0.12);
+      --sombra-botao: 0 8px 20px rgba(14, 124, 107, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fonte-texto);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--cor-texto);
+      background-color: var(--cor-fundo);
+      overflow-x: hidden;
+    }
+
+    .mancha {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mancha-1 {
+      width: 320px;
+      height: 320px;
+      background: rgba(14, 124, 107, 0.18);
+      top: -80px;
+      right: -100px;
+    }
+
+    .mancha-2 {
+      width: 260px;
+      height: 260px;
+      background: rgba(217, 164, 65, 0.16);
+      top: 340px;
+      left: -120px;
+    }
+
+    .envolver {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
+      position: relative;
+    }
+
+    /* Topo em cápsula */
+    .topo {
+      position: fixed;
+      top: var(--space-2);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: calc(100% - var(--space-3));
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      background: rgba(255, 253, 248, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--rao-pill);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .topo-nome {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--cor-destaque-forte);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .topo nav {
+      display: none;
+      gap: var(--space-3);
+    }
+
+    .topo nav a {
+      color: var(--cor-destaque);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: var(--space-2) var(--space-2);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rao-pill);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .topo nav a:hover {
+      background: rgba(14, 124, 107, 0.1);
+      color: var(--cor-destaque-forte);
+    }
+
+    .topo .botao-wpp-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--cor-destaque);
+      color: var(--cor-superficie);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: var(--space-2) var(--space-3);
+      min-height: 44px;
+      border-radius: var(--rao-pill);
+      box-shadow: var(--sombra-botao);
+      transition: background-color 0.25s ease;
+    }
+
+    .topo .botao-wpp-mini:hover {
+      background: var(--cor-destaque-forte);
+    }
+
+    a:focus-visible,
+    .botao-principal:focus-visible {
+      outline: 3px solid var(--cor-apoio);
+      outline-offset: 3px;
+    }
+
+    /* Abertura */
+    .abertura {
+      position: relative;
+      padding-top: calc(64px + var(--space-6));
+      padding-bottom: var(--space-6);
+    }
+
+    .abertura-conteudo {
+      position: relative;
+      z-index: 1;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--rao-grande);
+      padding: var(--space-5) var(--space-4);
+      box-shadow: var(--sombra-suave);
+      animation: entrar 0.7s ease both;
+    }
+
+    .abertura h1 {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--cor-destaque-forte);
+      max-width: 18ch;
+    }
+
+    .traco {
+      display: block;
+      width: 56px;
+      height: 4px;
+      border-radius: var(--rao-pill);
+      background: var(--cor-apoio);
+      margin: var(--space-3) 0 var(--space-4);
+    }
+
+    .abertura p {
+      color: var(--cor-texto-suave);
+      max-width: 46ch;
+      margin-bottom: var(--space-4);
+    }
+
+    .botao-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      background: var(--cor-destaque);
+      color: var(--cor-superficie);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: var(--space-3) var(--space-4);
+      min-height: 48px;
+      border-radius: var(--rao-pill);
+      box-shadow: var(--sombra-botao);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .botao-principal:hover {
+      background: var(--cor-destaque-forte);
+      transform: translateY(-2px);
+    }
+
+    .abertura-nota {
+      margin-top: var(--space-3);
+      font-size: 0.9rem;
+      color: var(--cor-texto-suave);
+    }
+
+    /* Seções */
+    .secao {
+      position: relative;
+      padding: var(--space-6) 0;
+      scroll-margin-top: 88px;
+    }
+
+    .secao h2 {
+      font-family: var(--fonte-titulo);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--cor-texto);
+    }
+
+    .secao-intro {
+      color: var(--cor-texto-suave);
+      max-width: 52ch;
+      margin-top: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    /* Tratamentos */
+    .grade-tratamentos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .cartao-tratamento {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--rao-media);
+      padding: var(--space-4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cartao-tratamento:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .cartao-tratamento svg {
+      color: var(--cor-destaque);
+      margin-bottom: var(--space-2);
+    }
+
+    .cartao-tratamento h3 {
+      font-family: var(--fonte-titulo);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .cartao-tratamento p {
+      font-size: 0.98rem;
+      color: var(--cor-texto-suave);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px dashed var(--cor-borda);
+    }
+
+    .cartao-tratamento .preco {
+      display: block;
+      margin-top: var(--space-3);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cor-destaque-forte);
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Horário */
+    .painel-horario {
+      background: var(--cor-destaque-forte);
+      color: var(--cor-fundo);
+      border-radius: var(--rao-grande);
+      padding: var(--space-5) var(--space-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .painel-horario h2 {
+      color: var(--cor-fundo);
+    }
+
+    .painel-horario .traco {
+      background: var(--cor-apoio);
+    }
+
+    .painel-horario ul {
+      list-style: none;
+      margin-top: var(--space-3);
+    }
+
+    .painel-horario li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px dashed rgba(246, 244, 239, 0.35);
+      font-size: 1rem;
+    }
+
+    .painel-horario li:last-child {
+      border-bottom: none;
+    }
+
+    .painel-horario .dia {
+      font-weight: 600;
+    }
+
+    .painel-horario .nota {
+      margin-top: var(--space-3);
+      font-size: 0.92rem;
+      color: #cfe3dd;
+    }
+
+    /* Como chegar */
+    .blocos-chegar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .cartao-chegar {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--rao-media);
+      padding: var(--space-4);
+    }
+
+    .cartao-chegar h3 {
+      font-family: var(--fonte-titulo);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .cartao-chegar p {
+      color: var(--cor-texto-suave);
+      font-size: 0.98rem;
+    }
+
+    .mapa-reservado {
+      margin-top: var(--space-3);
+      height: 200px;
+      border-radius: var(--rao-media);
+      background: linear-gradient(135deg, rgba(14, 124, 107, 0.25), rgba(217, 164, 65, 0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cor-destaque-forte);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: var(--space-3);
+    }
+
+    /* Chamada final */
+    .final {
+      text-align: left;
+      padding-bottom: var(--space-6);
+    }
+
+    .final .painel-final {
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--rao-grande);
+      padding: var(--space-5) var(--space-4);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .final h2 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .final p {
+      color: var(--cor-texto-suave);
+      margin-bottom: var(--space-4);
+      max-width: 46ch;
+    }
+
+    /* Rodapé */
+    .rodape {
+      border-top: 1px dashed var(--cor-borda);
+      padding: var(--space-4) 0 calc(var(--space-5) + env(safe-area-inset-bottom));
+      font-size: 0.9rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .rodape a {
+      color: var(--cor-destaque);
+    }
+
+    /* Animações */
+    @keyframes entrar {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .abertura-conteudo {
+        animation: none;
+      }
+      .cartao-tratamento,
+      .botao-principal {
+        transition: none;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .topo nav {
+        display: flex;
+      }
+      .abertura-conteudo {
+        padding: var(--space-6) var(--space-5);
+      }
+      .grade-tratamentos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .blocos-chegar {
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .painel-horario {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .grade-tratamentos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="topo-nome" href="#">Consultório [CONFIRMAR nome]</a>
+    <nav>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#horario">Horário</a>
+      <a href="#chegar">Como chegar</a>
+    </nav>
+    <a class="botao-wpp-mini" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4.3 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1.1-.4-2-1.3-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.4c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      Agendar
+    </a>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <div class="mancha mancha-1"></div>
+      <div class="mancha mancha-2"></div>
+      <div class="envolver">
+        <div class="abertura-conteudo">
+          <h1>Dente em dia, sem sair do seu bairro</h1>
+          <span class="traco" aria-hidden="true"></span>
+          <p>Consultório odontológico em Manaus com consultas sem pressa: limpeza, restauração e cuidado com a criança desde a primeira consulta. Atendimento marcado pelo WhatsApp, sem fila de espera na porta.</p>
+          <a class="botao-principal" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4.3 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1.1-.4-2-1.3-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.4c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+          <p class="abertura-nota">Número do WhatsApp: [CONFIRMAR]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="tratamentos">
+      <div class="envolver">
+        <h2>O que fazemos aqui</h2>
+        <span class="traco" aria-hidden="true"></span>
+        <p class="secao-intro">Consulta de avaliação primeiro, tratamento depois. Você sai entendendo o que precisa e quanto custa.</p>
+        <div class="grade-tratamentos">
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c-2 0-3 1.5-4.5 1.5S4 6 4 8.5c0 3 1 5 1.5 7.5.4 2 .8 4 2 4s1.3-2.5 1.8-4c.3-1 .9-1.5 2.7-1.5s2.4.5 2.7 1.5c.5 1.5.6 4 1.8 4s1.6-2 2-4c.5-2.5 1.5-4.5 1.5-7.5C20 6 18 6 16.5 6S14 3 12 3z"/></svg>
+            <h3>Limpeza e profilaxia</h3>
+            <p>Remoção de tártaro e placa com ultrassom, mais orientação de escovação pra manter o resultado em casa.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4l6 6-9 9-6 1 1-6 8-10z"/><path d="M12 6l6 6"/></svg>
+            <h3>Restauração</h3>
+            <p>Cárie tratada com resina na cor do dente, em consulta única na maioria dos casos.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>
+            <h3>Clareamento</h3>
+            <p>Clareamento feito em consultório, com molde da sua boca pra não machucar a gengiva.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12c0-4 3-7 8-7s8 3 8 7"/><path d="M4 12c0 4 3 7 8 7s8-3 8-7"/><circle cx="12" cy="12" r="2"/></svg>
+            <h3>Odontopediatria</h3>
+            <p>Primeira consulta da criança em ambiente tranquilo, com explicação lúdica antes de qualquer procedimento.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><path d="M6 4h4M14 4h4"/></svg>
+            <h3>Extração</h3>
+            <p>Extração simples com anestesia local, incluindo casos de dente do siso, com orientações de recuperação.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+          <div class="cartao-tratamento">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+            <h3>Aparelho ortodôntico</h3>
+            <p>Avaliação e colocação de aparelho fixo, com manutenção mensal combinada na agenda.</p>
+            <span class="preco">Valor: [CONFIRMAR]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="horario">
+      <div class="envolver">
+        <div class="painel-horario">
+          <h2>Horário de atendimento</h2>
+          <span class="traco" aria-hidden="true"></span>
+          <ul>
+            <li><span class="dia">Segunda a sexta</span><span>[CONFIRMAR]</span></li>
+            <li><span class="dia">Sábado</span><span>[CONFIRMAR]</span></li>
+            <li><span class="dia">Domingo e feriados</span><span>[CONFIRMAR]</span></li>
+          </ul>
+          <p class="nota">Atendimento só com hora marcada. Confirme o horário pelo WhatsApp antes de sair de casa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="chegar">
+      <div class="envolver">
+        <h2>Como chegar</h2>
+        <span class="traco" aria-hidden="true"></span>
+        <p class="secao-intro">Ficamos no bairro [CONFIRMAR bairro], em Manaus. Perto de [CONFIRMAR ponto de referência].</p>
+        <div class="blocos-chegar">
+          <div class="cartao-chegar">
+            <h3>Endereço</h3>
+            <p>[CONFIRMAR rua, número, bairro e CEP]</p>
+            <p style="margin-top: var(--space-2);">Referência de ônibus e ponto de referência: [CONFIRMAR]</p>
+            <div class="mapa-reservado">
+              Mapa com a localização exata entra aqui quando o endereço for confirmado.
+            </div>
+          </div>
+          <div class="cartao-chegar">
+            <h3>Antes da primeira consulta</h3>
+            <p>Traga documento com foto e a caderneta de vacinação, quando for criança.</p>
+            <p style="margin-top: var(--space-2);">Se usa medicamento contínuo, avise no WhatsApp pra gente se preparar.</p>
+            <p style="margin-top: var(--space-2);">Consulta de avaliação: [CONFIRMAR]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao final">
+      <div class="envolver">
+        <div class="painel-final">
+          <h2>Marque sua consulta agora</h2>
+          <p>Mande uma mensagem com o tratamento que procura e a gente responde com os horários livres da semana.</p>
+          <a class="botao-principal" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4.3 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1.1-.4-2-1.3-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.4c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+            Abrir o WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="envolver">
+      <p>Consultório odontológico [CONFIRMAR nome] em Manaus. Telefone: [CONFIRMAR].</p>
+      <p>Atendimento com hora marcada. <a href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p>
+    </div>
+  </footer>
+</body>
+</html>
