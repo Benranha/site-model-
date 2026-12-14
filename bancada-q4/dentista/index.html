@@ -114,6 +114,9 @@
       color: var(--cor-destaque-forte);
       text-decoration: none;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     .topo nav {
@@ -168,6 +171,7 @@
     /* Abertura */
     .abertura {
       position: relative;
+      overflow: clip;
       padding-top: calc(64px + var(--space-6));
       padding-bottom: var(--space-6);
     }
@@ -377,6 +381,10 @@
       font-size: 0.98rem;
     }
 
+    .cartao-chegar .cartao-linha {
+      margin-top: var(--space-2);
+    }
+
     .mapa-reservado {
       margin-top: var(--space-3);
       height: 200px;
@@ -475,6 +483,9 @@
     }
 
     @media (min-width: 1000px) {
+      .abertura-conteudo {
+        background-image: radial-gradient(circle at 92% 20%, rgba(14, 124, 107, 0.16) 0, rgba(14, 124, 107, 0) 38%), radial-gradient(circle at 80% 90%, rgba(217, 164, 65, 0.22) 0, rgba(217, 164, 65, 0) 34%);
+      }
       .grade-tratamentos {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -497,8 +508,8 @@
 
   <main>
     <section class="abertura">
-      <div class="mancha mancha-1"></div>
-      <div class="mancha mancha-2"></div>
+      <div class="mancha mancha-1" aria-hidden="true"></div>
+      <div class="mancha mancha-2" aria-hidden="true"></div>
       <div class="envolver">
         <div class="abertura-conteudo">
           <h1>Dente em dia, sem sair do seu bairro</h1>
@@ -583,7 +594,7 @@
           <div class="cartao-chegar">
             <h3>Endereço</h3>
             <p>[CONFIRMAR rua, número, bairro e CEP]</p>
-            <p style="margin-top: var(--space-2);">Referência de ônibus e ponto de referência: [CONFIRMAR]</p>
+            <p class="cartao-linha">Referência de ônibus e ponto de referência: [CONFIRMAR]</p>
             <div class="mapa-reservado">
               Mapa com a localização exata entra aqui quando o endereço for confirmado.
             </div>
@@ -591,8 +602,8 @@
           <div class="cartao-chegar">
             <h3>Antes da primeira consulta</h3>
             <p>Traga documento com foto e a caderneta de vacinação, quando for criança.</p>
-            <p style="margin-top: var(--space-2);">Se usa medicamento contínuo, avise no WhatsApp pra gente se preparar.</p>
-            <p style="margin-top: var(--space-2);">Consulta de avaliação: [CONFIRMAR]</p>
+            <p class="cartao-linha">Se usa medicamento contínuo, avise no WhatsApp pra gente se preparar.</p>
+            <p class="cartao-linha">Consulta de avaliação: [CONFIRMAR]</p>
           </div>
         </div>
       </div>
