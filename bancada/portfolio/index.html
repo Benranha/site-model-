@@ -3,427 +3,356 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio - Desenvolvedor Iniciante</title>
+  <title>Benjamim Ferreira, desenvolvedor web iniciante</title>
+  <meta name="description" content="Portfólio de Benjamim Ferreira, desenvolvedor web iniciante: três projetos, o que ele sabe fazer e como falar com ele.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cor-principal: #a08467;
-      --cor-secundaria: #d4c0a1;
-      --cor-fundo: #f5f0e6;
-      --cor-texto: #3a2e23;
-      --cor-texto-claro: #5a4d40;
-      --espaco-pequeno: 8px;
-      --espaco-medio: 16px;
-      --espaco-grande: 24px;
-      --espaco-extra: 40px;
-      --espaco-max: 64px;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(160, 132, 103, 0.1);
+      --destaque: #8a5a36;
+      --destaque-escuro: #6b4226;
+      --apoio: #d9bf9a;
+      --fundo: #f3ebdf;
+      --painel: #fbf6ee;
+      --texto: #3a2c20;
+      --texto-suave: #5e4b3a;
+      --borda: #cdb593;
+      --fonte-titulo: 'Newsreader', Georgia, serif;
+      --fonte-texto: 'IBM Plex Sans', system-ui, sans-serif;
+      --raio: 28px;
+      --sombra: 0 14px 30px -14px rgba(107, 66, 38, 0.35);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
+    html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 96px; }
 
     body {
-      font-family: 'IBM Plex Sans', sans-serif;
-      background-color: var(--cor-fundo);
-      color: var(--cor-texto);
-      line-height: 1.6;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Newsreader', serif;
-      font-weight: 500;
-      color: var(--cor-principal);
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.5rem);
-    }
-
-    h2 {
-      font-size: clamp(1.75rem, 4.5vw, 2rem);
-      margin-bottom: var(--espaco-pequeno);
+      font-family: var(--fonte-texto);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      background: var(--fundo);
+      color: var(--texto);
+      overflow-x: clip;
       position: relative;
     }
 
+    .mancha {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .mancha-1 { width: 380px; height: 380px; background: var(--apoio); opacity: 0.6; top: 40px; right: -120px; }
+    .mancha-2 { width: 320px; height: 320px; background: #e4b98e; opacity: 0.4; top: 900px; left: -140px; }
+    .mancha-3 { width: 360px; height: 360px; background: var(--apoio); opacity: 0.5; top: 1900px; right: -140px; }
+
+    h1, h2, h3 {
+      font-family: var(--fonte-titulo);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--destaque-escuro);
+    }
+
+    h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 1.6rem; }
     h2::after {
       content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 0;
-      width: 40px;
-      height: 2px;
-      background-color: var(--cor-principal);
+      display: block;
+      width: 48px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--destaque);
+      margin-top: 0.6rem;
     }
+    h3 { font-size: clamp(1.3rem, 3.5vw, 1.6rem); margin-bottom: 0.5rem; }
 
-    h3 {
-      font-size: clamp(1.25rem, 3.5vw, 1.5rem);
-    }
+    p { color: var(--texto-suave); }
 
-    p {
-      margin-bottom: var(--espaco-medio);
-      color: var(--cor-texto-claro);
+    a { color: var(--destaque); text-underline-offset: 3px; }
+    a:hover { color: var(--destaque-escuro); }
+
+    a:focus-visible, .botao:focus-visible {
+      outline: 3px solid var(--destaque-escuro);
+      outline-offset: 3px;
     }
 
     .topo {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: var(--espaco-medio);
-      background-color: rgba(245, 240, 230, 0.9);
-      backdrop-filter: blur(10px);
-      z-index: 100;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      z-index: 10;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem 0.35rem 1.1rem;
       border-radius: 999px;
-      margin: var(--espaco-pequeno);
-      box-shadow: var(--shadow);
+      background: rgba(251, 246, 238, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--sombra);
+      animation: entrar 0.7s ease both;
     }
 
-    .topo h1 {
-      font-size: clamp(1.5rem, 4vw, 1.8rem);
-      margin: 0;
-    }
-
-    .topo nav ul {
+    .marca {
       display: flex;
-      list-style: none;
-      gap: var(--espaco-medio);
-    }
-
-    .topo nav a {
-      color: var(--cor-principal);
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--fonte-titulo);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--destaque-escuro);
       text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
     }
 
-    .topo nav a:hover {
-      color: var(--cor-secundaria);
-    }
-
-    .abertura {
-      padding: var(--espaco-max) var(--espaco-medio) var(--espaco-extra);
-      text-align: center;
-      margin-top: 80px;
-    }
-
-    .abertura h2 {
-      margin-bottom: var(--espaco-medio);
-    }
-
-    .abertura p {
-      font-size: 1.1rem;
-      max-width: 700px;
-      margin: 0 auto var(--espaco-medio);
-    }
-
-    .botao-principal {
-      display: inline-block;
-      padding: 0.8rem 2rem;
-      background-color: var(--cor-principal);
-      color: white;
-      text-decoration: none;
+    .topo ul { display: flex; list-style: none; }
+    .topo li a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.7rem;
       border-radius: 999px;
+      text-decoration: none;
       font-weight: 500;
-      box-shadow: 0 4px 12px rgba(160, 132, 103, 0.2);
-      transition: all 0.3s ease;
+      font-size: 1rem;
     }
+    .topo li a:hover { background: var(--apoio); }
 
-    .botao-principal:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(160, 132, 103, 0.3);
-    }
-
-    .secao-projetos, .secao-habilidades, .secao-contato {
-      padding: var(--espaco-extra) var(--espaco-medio);
-      max-width: 1100px;
+    main, footer {
+      width: min(100% - 2.5rem, 1040px);
       margin: 0 auto;
     }
 
-    .secao-projetos h2, .secao-habilidades h2, .secao-contato h2 {
-      margin-bottom: var(--espaco-extra);
-    }
-
-    .grade-projetos {
+    .abertura {
+      padding: 8.5rem 0 3rem;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--espaco-extra);
+      gap: 2rem;
+      animation: entrar 0.8s 0.15s ease both;
     }
+    .abertura-texto p { font-size: 1.15rem; max-width: 34rem; margin: 1.2rem 0 1.8rem; }
 
-    @media (min-width: 720px) {
-      .grade-projetos {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .cartao-projeto {
-      background-color: white;
-      border-radius: var(--radius);
-      padding: var(--espaco-medio);
-      text-align: center;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cartao-projeto::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: repeating-linear-gradient(
-        to right,
-        transparent,
-        transparent 10px,
-        #d4c0a1 10px,
-        #d4c0a1 12px
-      );
-      background-size: 20px 1px;
-      opacity: 0.5;
-    }
-
-    .icone-projeto {
-      margin-bottom: var(--espaco-medio);
-    }
-
-    .cartao-projeto h3 {
-      margin-bottom: var(--espaco-pequeno);
-    }
-
-    .cartao-projeto a {
-      display: inline-block;
-      margin-top: var(--espaco-medio);
-      color: var(--cor-principal);
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.8rem;
+      border-radius: 999px;
+      background: var(--destaque);
+      color: #fbf6ee;
+      font-weight: 600;
       text-decoration: none;
+      box-shadow: 0 10px 20px -8px rgba(138, 90, 54, 0.7);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .botao:hover { background: var(--destaque-escuro); color: #fbf6ee; transform: translateY(-2px); }
+
+    .ficha {
+      background: var(--painel);
+      border-radius: var(--raio) 64px var(--raio) var(--raio);
+      padding: 1.5rem;
+      box-shadow: var(--sombra);
+    }
+    .ficha dl > div { padding: 0.8rem 0; border-bottom: 1px dashed var(--borda); }
+    .ficha dl > div:last-child { border-bottom: 0; }
+    .ficha dt { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--destaque); }
+    .ficha dd { color: var(--texto); }
+
+    section { padding: 3rem 0; }
+
+    .projetos-lista { display: grid; gap: 1.5rem; }
+
+    .projeto {
+      background: var(--painel);
+      border-radius: var(--raio);
+      padding: 1.5rem;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+    }
+    .projeto:nth-child(2) { border-radius: 64px var(--raio) var(--raio) var(--raio); }
+    .projeto svg { width: 100%; height: 90px; margin-bottom: 1rem; border-radius: 18px; }
+    .projeto p { flex: 1; }
+    .projeto .tecnologias {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--borda);
+      font-size: 0.95rem;
       font-weight: 500;
+      color: var(--destaque-escuro);
+    }
+    .projeto a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0.4rem;
+      font-weight: 600;
     }
 
-    .grade-habilidades {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--espaco-extra);
+    .habilidades-lista { display: grid; gap: 1.5rem; }
+    .habilidade {
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      border-left: 1px dashed var(--destaque);
+    }
+    .aprendendo {
+      margin-top: 2rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--raio);
+      background: var(--apoio);
+    }
+    .aprendendo p { color: var(--texto); }
+
+    .contato {
+      background: var(--destaque-escuro);
+      border-radius: 48px;
+      padding: 2.5rem 1.5rem;
+      margin: 2rem 0;
+    }
+    .contato h2, .contato p { color: #efe3d1; }
+    .contato h2::after { background: var(--apoio); }
+    .contato p { max-width: 32rem; margin-bottom: 1.5rem; }
+    .contato .botao { background: var(--apoio); color: var(--texto); box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5); }
+    .contato .botao:hover { background: #ead2ae; color: var(--texto); }
+    .contato a:focus-visible { outline-color: #efe3d1; }
+
+    footer { padding: 1.5rem 0 calc(2rem + env(safe-area-inset-bottom)); }
+    footer p { font-size: 0.95rem; }
+
+    @keyframes entrar {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
     }
 
-    @media (min-width: 720px) {
-      .grade-habilidades {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .cartao-habilidade {
-      background-color: white;
-      border-radius: var(--radius);
-      padding: var(--espaco-medio);
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .cartao-habilidade h3 {
-      margin-bottom: var(--espaco-pequeno);
-    }
-
-    .secao-contato p {
-      max-width: 600px;
-      margin: 0 auto var(--espaco-medio);
-    }
-
-    .rodape {
-      text-align: center;
-      padding: var(--espaco-extra) var(--espaco-medio);
-      background-color: rgba(160, 132, 103, 0.05);
-      margin-top: var(--espaco-extra);
+    @media (min-width: 760px) {
+      body { font-size: 1.125rem; }
+      .abertura { grid-template-columns: 1.5fr 1fr; align-items: end; gap: 3rem; padding-top: 10rem; }
+      .projetos-lista { grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
+      .habilidades-lista { grid-template-columns: repeat(3, 1fr); }
+      .contato { padding: 3.5rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .botao-principal:hover,
-      .topo nav a:hover,
-      .cartao-projeto:hover,
-      .cartao-habilidade:hover {
-        transform: none;
-        box-shadow: var(--shadow);
-      }
-    }
-
-    /* Animação de entrada em cascata */
-    .abertura,
-    .secao-projetos,
-    .secao-habilidades,
-    .secao-contato,
-    .rodape {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .abertura.visible,
-    .secao-projetos.visible,
-    .secao-habilidades.visible,
-    .secao-contato.visible,
-    .rodape.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Ajuste para mobile */
-    @media (max-width: 390px) {
-      .topo {
-        padding: var(--espaco-medio);
-        margin: var(--espaco-pequeno);
-      }
-      
-      .topo h1 {
-        font-size: 1.4rem;
-      }
-      
-      .topo nav ul {
-        gap: var(--espaco-pequeno);
-      }
-      
-      .abertura {
-        padding: var(--espaco-extra) var(--espaco-pequeno) var(--espaco-medio);
-      }
-      
-      .abertura h2 {
-        font-size: clamp(1.5rem, 5vw, 1.8rem);
-      }
-      
-      .abertura p {
-        font-size: 1rem;
-      }
-      
-      .botao-principal {
-        padding: 0.7rem 1.8rem;
-        font-size: 1rem;
-      }
-      
-      .cartao-projeto,
-      .cartao-habilidade {
-        padding: var(--espaco-medio);
-      }
-      
-      .cartao-projeto h3,
-      .cartao-habilidade h3 {
-        font-size: 1.2rem;
-      }
-      
-      .grade-projetos,
-      .grade-habilidades {
-        gap: var(--espaco-medio);
-      }
+      html { scroll-behavior: auto; }
+      .topo, .abertura { animation: none; }
+      .botao { transition: none; }
+      .botao:hover { transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="mancha mancha-1" aria-hidden="true"></div>
+  <div class="mancha mancha-2" aria-hidden="true"></div>
+  <div class="mancha mancha-3" aria-hidden="true"></div>
+
   <header class="topo">
-    <h1>Benjamim Ferreira</h1>
-    <nav>
+    <a class="marca" href="#inicio">Benjamim</a>
+    <nav aria-label="Principal">
       <ul>
         <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#habilidades">Sei fazer</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="abertura">
-    <h2>Desenvolvedor Web Iniciante</h2>
-    <p>Transformo ideias em sites funcionais e bonitos, com foco em boas práticas e experiência do usuário.</p>
-    <a href="#projetos" class="botao-principal">Ver Meus Projetos</a>
-  </section>
-
-  <section id="projetos" class="secao-projetos">
-    <h2>Meus Projetos</h2>
-    <div class="grade-projetos">
-      <article class="cartao-projeto">
-        <svg class="icone-projeto" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="8" width="48" height="48" rx="8" fill="#d4c0a1"/>
-          <circle cx="32" cy="32" r="12" fill="#a08467"/>
-        </svg>
-        <h3>Calculadora de IMC</h3>
-        <p>Aplicação web para calcular o Índice de Massa Corporal com interface intuitiva e feedback visual.</p>
-        <a href="#" class="botao-link">Ver projeto</a>
-      </article>
-
-      <article class="cartao-projeto">
-        <svg class="icone-projeto" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="8" width="48" height="48" rx="8" fill="#d4c0a1"/>
-          <path d="M20 20 L44 20 L44 44 L20 44 Z" fill="#a08467"/>
-        </svg>
-        <h3>Agenda de Contatos</h3>
-        <p>Sistema básico de gerenciamento de contatos com cadastro, edição e exclusão de registros.</p>
-        <a href="#" class="botao-link">Ver projeto</a>
-      </article>
-
-      <article class="cartao-projeto">
-        <svg class="icone-projeto" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="8" width="48" height="48" rx="8" fill="#d4c0a1"/>
-          <path d="M20 32 L32 20 L44 32 L32 44 Z" fill="#a08467"/>
-        </svg>
-        <h3>Site de Loja Virtual</h3>
-        <p>Layout responsivo de uma loja virtual com catálogo de produtos e carrinho de compras funcional.</p>
-        <a href="#" class="botao-link">Ver projeto</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="habilidades" class="secao-habilidades">
-    <h2>O Que Eu sei Fazer</h2>
-    <div class="grade-habilidades">
-      <div class="cartao-habilidade">
-        <h3>HTML</h3>
-        <p>Estruturação de páginas web com marcação semântica e acessível.</p>
+  <main>
+    <section class="abertura" id="inicio">
+      <div class="abertura-texto">
+        <h1>Aprendo programando sites de verdade</h1>
+        <p>Sou Benjamim, desenvolvedor web iniciante. Faço páginas com HTML, CSS e JavaScript e mostro aqui três delas.</p>
+        <a class="botao" href="#projetos">Ver os projetos</a>
       </div>
-      <div class="cartao-habilidade">
-        <h3>CSS</h3>
-        <p>Estilização moderna com layout responsivo e animações sutis.</p>
-      </div>
-      <div class="cartao-habilidade">
-        <h3>JavaScript</h3>
-        <p>Programação funcional para interatividade e dinamismo nas páginas.</p>
-      </div>
-    </div>
-  </section>
+      <aside class="ficha" aria-label="Resumo">
+        <dl>
+          <div><dt>Nome</dt><dd>Benjamim Ferreira</dd></div>
+          <div><dt>Foco</dt><dd>Sites estáticos e responsivos</dd></div>
+          <div><dt>Cidade</dt><dd>[CONFIRMAR]</dd></div>
+        </dl>
+      </aside>
+    </section>
 
-  <section id="contato" class="secao-contato">
-    <h2>Entre em Contato</h2>
-    <p>Estou disponível para pequenos projetos e oportunidades de aprendizado.</p>
-    <a href="mailto:benjamin@example.com" class="botao-principal">Enviar E-mail</a>
-  </section>
+    <section id="projetos">
+      <h2>Três projetos que fiz</h2>
+      <div class="projetos-lista">
+        <article class="projeto">
+          <svg viewBox="0 0 200 90" role="img" aria-label="Desenho de uma barra de medida" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="90" fill="#d9bf9a"/>
+            <circle cx="150" cy="30" r="46" fill="#e4b98e" opacity="0.7"/>
+            <rect x="24" y="40" width="152" height="10" rx="5" fill="#fbf6ee"/>
+            <rect x="24" y="40" width="96" height="10" rx="5" fill="#8a5a36"/>
+          </svg>
+          <h3>Calculadora de IMC</h3>
+          <p>Página em que a pessoa digita peso e altura e vê o resultado na hora, com a faixa explicada em palavras simples.</p>
+          <p class="tecnologias">HTML, CSS e JavaScript</p>
+          <a href="#contato">Pedir o link [CONFIRMAR]</a>
+        </article>
 
-  <footer class="rodape">
-    <p>&copy; 2023 Benjamim Ferreira. Todos os direitos reservados.</p>
+        <article class="projeto">
+          <svg viewBox="0 0 200 90" role="img" aria-label="Desenho de uma lista de nomes" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="90" fill="#d9bf9a"/>
+            <circle cx="40" cy="70" r="46" fill="#e4b98e" opacity="0.7"/>
+            <rect x="30" y="18" width="140" height="14" rx="7" fill="#fbf6ee"/>
+            <rect x="30" y="38" width="140" height="14" rx="7" fill="#fbf6ee"/>
+            <rect x="30" y="58" width="100" height="14" rx="7" fill="#8a5a36"/>
+          </svg>
+          <h3>Agenda de contatos</h3>
+          <p>Lista em que se cadastra, edita e apaga contatos. Os dados ficam salvos no próprio navegador.</p>
+          <p class="tecnologias">HTML, CSS e JavaScript</p>
+          <a href="#contato">Pedir o link [CONFIRMAR]</a>
+        </article>
+
+        <article class="projeto">
+          <svg viewBox="0 0 200 90" role="img" aria-label="Desenho de uma vitrine de produtos" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="90" fill="#d9bf9a"/>
+            <circle cx="160" cy="80" r="46" fill="#e4b98e" opacity="0.7"/>
+            <rect x="24" y="22" width="44" height="46" rx="10" fill="#fbf6ee"/>
+            <rect x="78" y="22" width="44" height="46" rx="10" fill="#8a5a36"/>
+            <rect x="132" y="22" width="44" height="46" rx="10" fill="#fbf6ee"/>
+          </svg>
+          <h3>Vitrine de loja</h3>
+          <p>Layout de loja que se ajusta ao celular, com os produtos em grade e botão de comprar em cada um.</p>
+          <p class="tecnologias">HTML e CSS</p>
+          <a href="#contato">Pedir o link [CONFIRMAR]</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>O que eu sei fazer</h2>
+      <div class="habilidades-lista">
+        <div class="habilidade">
+          <h3>HTML</h3>
+          <p>Monto a estrutura da página com as marcas certas para cada trecho.</p>
+        </div>
+        <div class="habilidade">
+          <h3>CSS</h3>
+          <p>Cuido de cores, espaços e fontes, e faço o layout se ajustar do celular ao computador.</p>
+        </div>
+        <div class="habilidade">
+          <h3>JavaScript</h3>
+          <p>Escrevo o básico: reagir a cliques, ler campos de formulário e guardar dados no navegador.</p>
+        </div>
+      </div>
+      <div class="aprendendo">
+        <p>Agora estou estudando Git e publicação de sites.</p>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <h2>Vamos conversar</h2>
+      <p>Aceito projetos pequenos e vagas de estágio. Escreva contando o que você precisa.</p>
+      <a class="botao" href="mailto:contato@exemplo.com">Escrever um e-mail [CONFIRMAR]</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Benjamim Ferreira. Página feita à mão, sem biblioteca.</p>
   </footer>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const sections = document.querySelectorAll('.abertura, .secao-projetos, .secao-habilidades, .secao-contato, .rodape');
-      let index = 0;
-
-      function revealSection() {
-        if (index < sections.length) {
-          sections[index].classList.add('visible');
-          index++;
-          setTimeout(revealSection, 300);
-        }
-      }
-
-      revealSection();
-    });
-  </script>
 </body>
 </html>
