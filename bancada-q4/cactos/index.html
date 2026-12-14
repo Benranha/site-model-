@@ -516,11 +516,17 @@
       }
 
       .grade-mudas {
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .grade-cuidados {
         grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .grade-mudas {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
   </style>
@@ -551,7 +557,7 @@
     <section class="abertura" id="abertura">
       <div class="abertura-texto">
         <h1>Cactos e suculentas criados no calor de Manaus</h1>
-        <p>A Espinho Verde cultiva mudas adaptadas ao clima úmido da cidade: espécies que aguentam sol de meio-dia e não exigem rega todo dia. Cada muda sai do nosso canteiro pronta para o seu vaso.</p>
+        <p>A Espinho Verde cultiva mudas adaptadas ao clima úmido da cidade: espécies que aguentam sol de meio-dia e não exigem rega todo dia. Cada muda sai pronta para o seu vaso.</p>
         <a class="botao-principal" href="#mudas">Ver as mudas à venda</a>
       </div>
       <div class="abertura-foto" role="img" aria-label="Espaço reservado para foto das mudas da Espinho Verde">
@@ -561,7 +567,7 @@
 
     <section class="secao" id="mudas">
       <h2 class="secao-titulo">Mudas à venda</h2>
-      <p class="secao-intro">Cada muda é enraizada nos nossos canteiros antes de ir para o vaso. Os preços abaixo ainda não foram informados: [CONFIRMAR].</p>
+      <p class="secao-intro">Os preços abaixo ainda não foram informados: [CONFIRMAR].</p>
       <div class="grade-mudas">
         <article class="cartao-muda">
           <div class="foto-muda foto-muda-1" role="img" aria-label="Espaço reservado para foto do cacto">
@@ -611,7 +617,7 @@
             <path d="M12 2.5c3.5 4.6 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.5-6.4 6-11Z" fill="#3d6b45"/>
           </svg>
           <h3>Rega</h3>
-          <p>Só regue quando a terra estiver seca até o fundo do vaso. Em Manaus, isso costuma ser a cada 7 a 15 dias na estação chuvosa e um pouco mais frequente na seca.</p>
+          <p>Só regue quando a terra estiver seca até o fundo do vaso. Na estação chuvosa a terra demora mais para secar, então a rega fica mais espaçada.</p>
           <p>Na dúvida, espere. Cacto encharcado apodrece rápido; cacto com sede aguenta.</p>
         </article>
         <article class="cartao-cuidado">
@@ -620,7 +626,7 @@
             <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1" stroke="#b0713e" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           <h3>Luz</h3>
-          <p>A maioria quer algumas horas de sol direto por dia. Em janela voltada ao sol da manhã vai bem; no sol das 11h às 15h, quase todas as espécies deste site aguentam.</p>
+          <p>A maioria quer algumas horas de sol direto por dia. Em janela voltada ao sol da manhã vai bem; o sol forte do meio-dia só serve para espécies já acostumadas a ele, como o cacto-bola.</p>
           <p>Se a planta ficar pálida e esticada, é falta de luz. Se as folhas mancharem de marrom, o sol veio forte demais de uma vez só.</p>
         </article>
         <article class="cartao-cuidado">
@@ -640,7 +646,7 @@
     <section class="secao" id="contato">
       <div class="contato-painel">
         <h2>Quer uma muda? Chame no WhatsApp</h2>
-        <p>Tire dúvidas sobre a espécie, combine a retirada em Manaus e pergunte o preço do dia. Respondemos por mensagem, sem compromisso.</p>
+        <p>Tire dúvidas sobre a espécie, combine a retirada em Manaus e pergunte o preço do dia. Respondemos por mensagem.</p>
         <a class="botao-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0 1 12 4Z" fill="#2e5235"/>
