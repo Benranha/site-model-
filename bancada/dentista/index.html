@@ -3,564 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clínica Odontológica - Dr. Silva</title>
+  <title>Consultório odontológico de bairro em Manaus</title>
+  <meta name="description" content="Consultório odontológico de bairro em Manaus: limpeza, restauração, canal, aparelho e implante. Veja o horário, o endereço e agende pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Cores */
-      --cor-principal: #3a5a7a;
-      --cor-destaque: #6b9cbf;
-      --cor-texto: #333;
-      --cor-fundo: #f8f9fa;
-      --cor-cards: #ffffff;
-      --cor-borda: #e0e0e0;
+      --destaque: #1c7a70;
+      --destaque-escuro: #13574f;
+      --apoio: #e8a77a;
+      --apoio-claro: #f6dcc8;
+      --fundo: #f4efe6;
+      --painel: #fbf8f2;
+      --texto: #1f2e2c;
+      --texto-suave: #4d5f5c;
+      --tracejado: #c9c2b2;
+      --claro-sobre-escuro: #dcebe7;
 
-      /* Fontes */
-      --fonte-titulo: 'DM Serif Display', serif;
-      --fonte-texto: 'Plus Jakarta Sans', sans-serif;
+      --fonte-titulo: 'Fraunces', Georgia, serif;
+      --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-      /* Espaçamento */
-      --espaco-xs: 4px;
-      --espaco-sm: 8px;
-      --espaco-md: 16px;
-      --espaco-lg: 24px;
-      --espaco-xl: 40px;
-      --espaco-xxl: 64px;
+      --raio: 28px;
+      --raio-grande: 40px;
+      --sombra: 0 14px 34px rgba(28, 122, 112, 0.14);
+      --sombra-botao: 0 10px 22px rgba(28, 122, 112, 0.35);
+      --espaco: clamp(20px, 5vw, 40px);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
     body {
       font-family: var(--fonte-texto);
-      background-color: var(--cor-fundo);
-      color: var(--cor-texto);
-      line-height: 1.6;
-      font-size: clamp(16px, 2vw, 18px);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--texto);
+      background: var(--fundo);
+      overflow-x: clip;
     }
 
-    /* Topo fixo */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background-color: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border-radius: 999px;
-      margin: var(--espaco-xs) var(--espaco-lg);
-      z-index: 1000;
-      padding: var(--espaco-md) 0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    main { overflow-x: clip; }
+    html { overflow-x: clip; }
+    a { color: var(--destaque); transition: color .2s ease; }
+    a:hover { color: var(--destaque-escuro); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--apoio);
+      outline-offset: 3px;
     }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1100px;
+    h1, h2, h3 {
+      font-family: var(--fonte-titulo);
+      line-height: 1.15;
+      color: var(--destaque-escuro);
+    }
+
+    h2 { font-size: clamp(1.75rem, 5vw, 2.6rem); }
+    h2::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--apoio);
+      margin: 14px 0 22px;
+    }
+
+    .bloco {
+      position: relative;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 var(--espaco-lg);
+      padding: clamp(40px, 8vw, 80px) var(--espaco);
     }
 
-    .logo {
-      font-family: var(--fonte-titulo);
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      color: var(--cor-principal);
+    .mancha {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
     }
+    .recorte { position: absolute; inset: 0 -50vw; overflow: hidden; pointer-events: none; z-index: 0; }
+    .bloco > *:not(.recorte) { position: relative; z-index: 1; }
 
-    .nav-links {
+    /* Topo em cápsula */
+    .topo {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      z-index: 50;
       display: flex;
-      gap: var(--espaco-lg);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 22px;
+      border-radius: 999px;
+      background: rgba(251, 248, 242, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(31, 46, 44, 0.12);
+      animation: entra .7s ease both;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--cor-texto);
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--cor-destaque);
-    }
-
-    /* Seção de abertura */
-    .hero {
-      padding: var(--espaco-xxl) var(--espaco-lg) var(--espaco-xl);
-      text-align: center;
-      margin-top: 80px;
-    }
-
-    .hero h1 {
+    .marca {
       font-family: var(--fonte-titulo);
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: var(--espaco-md);
-      color: var(--cor-principal);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--destaque-escuro);
+      text-decoration: none;
     }
-    
-    .hero h1::after {
+
+    .menu { display: none; gap: 24px; }
+    .menu a { text-decoration: none; font-weight: 500; color: var(--texto); }
+    .menu a:hover { color: var(--destaque); }
+
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: var(--destaque);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: var(--sombra-botao);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .botao:hover { background: var(--destaque-escuro); color: #fff; transform: translateY(-2px); }
+    .botao svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .botao.pequeno { min-height: 44px; padding: 0 18px; box-shadow: none; }
+    .botao.claro { background: var(--apoio); color: var(--texto); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
+    .botao.claro:hover { background: var(--apoio-claro); color: var(--texto); }
+
+    /* Abertura */
+    .abertura { padding-top: clamp(110px, 18vw, 170px); display: grid; gap: 36px; align-items: center; }
+    .abertura h1 {
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      letter-spacing: -0.01em;
+      animation: entra .8s .1s ease both;
+    }
+    .abertura h1::after {
       content: '';
       display: block;
-      width: 60px;
-      height: 3px;
-      background-color: var(--cor-destaque);
-      margin: var(--espaco-md) auto 0;
-      border-radius: 2px;
+      width: 72px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--apoio);
+      margin-top: 20px;
     }
+    .abertura .apoio { font-size: 1.2rem; color: var(--texto-suave); max-width: 34ch; margin: 22px 0 28px; animation: entra .8s .25s ease both; }
+    .abertura .botao { animation: entra .8s .4s ease both; }
 
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 700px;
-      margin: 0 auto var(--espaco-xl);
+    .painel-hoje {
+      background: var(--painel);
+      border-radius: var(--raio-grande) var(--raio-grande) var(--raio-grande) 8px;
+      padding: 28px;
+      box-shadow: var(--sombra);
+      animation: entra .8s .35s ease both;
     }
+    .painel-hoje h2 { font-size: 1.4rem; }
+    .painel-hoje h2::after { margin: 10px 0 14px; width: 40px; }
+    .painel-hoje p { color: var(--texto-suave); }
 
-    .whatsapp-button {
-      display: inline-block;
-      background-color: var(--cor-destaque);
-      color: white;
-      padding: var(--espaco-md) var(--espaco-lg);
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 6px 18px rgba(107, 156, 191, 0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      border: none;
-      cursor: pointer;
-      font-size: clamp(1.1rem, 4vw, 1.3rem);
-      min-height: 44px;
-      min-width: 44px;
-      position: relative;
-      overflow: hidden;
+    /* Tratamentos */
+    .tratamentos-grade { display: grid; gap: 20px; }
+    .tratamento {
+      background: var(--painel);
+      border-radius: var(--raio);
+      padding: 28px;
+      box-shadow: var(--sombra);
+      transition: transform .25s ease;
     }
-    
-    .whatsapp-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.05) 60%);
-      pointer-events: none;
-    }
+    .tratamento:hover { transform: translateY(-4px); }
+    .tratamento svg { width: 44px; height: 44px; stroke: var(--destaque); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .tratamento h3 { font-size: 1.4rem; margin: 14px 0 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--tracejado); }
+    .tratamento p { color: var(--texto-suave); }
+    .tratamento.destaque { background: var(--destaque); border-radius: var(--raio-grande) var(--raio) var(--raio) var(--raio-grande); }
+    .tratamento.destaque svg { stroke: var(--apoio-claro); }
+    .tratamento.destaque h3 { color: #fff; border-color: rgba(220, 235, 231, .45); }
+    .tratamento.destaque p { color: var(--claro-sobre-escuro); }
+    .aviso { margin-top: 22px; color: var(--texto-suave); font-size: .95rem; }
 
-    .whatsapp-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(107, 156, 191, 0.4);
-    }
-
-    /* Seção de tratamentos */
-    .section-title {
-      font-family: var(--fonte-titulo);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      text-align: center;
-      margin: var(--espaco-xl) 0 var(--espaco-md);
-      color: var(--cor-principal);
-      position: relative;
-    }
-
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background-color: var(--cor-destaque);
-      margin: var(--espaco-md) auto 0;
-      border-radius: 2px;
-    }
-
-    .tratamentos {
-      max-width: 1100px;
-      margin: 0 auto var(--espaco-xxl);
-      padding: 0 var(--espaco-lg);
-    }
-
-    .tratamentos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: var(--espaco-lg);
-    }
-
-    .tratamento-card {
-      background-color: var(--cor-cards);
-      border-radius: 12px;
-      padding: var(--espaco-lg);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      border: 1px dashed var(--cor-borda);
-      transition: transform 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .tratamento-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.03) 60%);
-      pointer-events: none;
-    }
-
-    .tratamento-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .tratamento-card h3 {
-      font-family: var(--fonte-titulo);
-      color: var(--cor-principal);
-      margin-bottom: var(--espaco-md);
-    }
-
-    /* Horário de atendimento */
-    .horario {
-      background-color: var(--cor-cards);
-      padding: var(--espaco-xl) var(--espaco-lg);
-      margin: var(--espaco-xl) 0;
-      border-radius: 12px;
-      max-width: 1100px;
-      margin: 0 auto var(--espaco-xxl);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .horario::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.03) 60%);
-      pointer-events: none;
-    }
-
-    .horario h2 {
-      font-family: var(--fonte-titulo);
-      color: var(--cor-principal);
-      margin-bottom: var(--espaco-md);
-    }
-
-    .horario ul {
-      list-style-type: none;
-      padding: 0;
-    }
-
-    .horario li {
-      padding: var(--espaco-sm) 0;
-      border-bottom: 1px dashed var(--cor-borda);
-    }
-
-    .horario li:last-child {
-      border-bottom: none;
-    }
+    /* Horário */
+    .horario-faixa { background: var(--apoio-claro); border-radius: var(--raio-grande); margin: 0 12px; overflow: hidden; position: relative; }
+    .horario-faixa .bloco { display: grid; gap: 28px; }
+    .horario-lista { list-style: none; background: var(--painel); border-radius: var(--raio); padding: 8px 24px; box-shadow: var(--sombra); }
+    .horario-lista li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--tracejado); }
+    .horario-lista li:last-child { border-bottom: 0; }
+    .horario-lista strong { color: var(--destaque-escuro); }
+    .horario-texto p { color: var(--texto-suave); max-width: 38ch; }
 
     /* Como chegar */
-    .como-chegar {
-      max-width: 1100px;
-      margin: 0 auto var(--espaco-xxl);
-      padding: 0 var(--espaco-lg);
-      position: relative;
-    }
-    
-    .como-chegar::before {
-      content: '';
-      position: absolute;
-      top: -40px;
-      left: -40px;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(58, 90, 122, 0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    
-    .como-chegar::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      right: -60px;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(107, 156, 191, 0.06) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
+    .chegar { display: grid; gap: 24px; }
     .mapa {
-      width: 100%;
-      height: 300px;
-      background: linear-gradient(135deg, #e0f7fa, #bbdefb);
-      border-radius: 12px;
-      margin: var(--espaco-xl) 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--cor-principal);
-      font-weight: bold;
-      position: relative;
-      overflow: hidden;
+      min-height: 260px;
+      border-radius: var(--raio-grande) var(--raio) var(--raio-grande) var(--raio);
+      background:
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(28,122,112,.12) 38px 40px),
+        repeating-linear-gradient(90deg, transparent 0 52px, rgba(28,122,112,.12) 52px 54px),
+        #d9e8e1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--destaque-escuro);
+      font-weight: 500;
     }
-
-    .mapa::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 10 L90 90 M90 10 L10 90' stroke='%233a5a7a' stroke-width='1' opacity='0.2'/%3E%3C/svg%3E");
-      background-size: 20px 20px;
-    }
-
-    .mapa svg {
-      width: 100%;
-      height: 100%;
-    }
+    .mapa svg { width: 44px; height: 44px; fill: var(--destaque); display: block; margin: 0 auto 8px; }
+    .endereco { background: var(--painel); border-radius: var(--raio); padding: 28px; box-shadow: var(--sombra); }
+    .endereco p { padding: 14px 0; border-bottom: 1px dashed var(--tracejado); }
+    .endereco p:last-of-type { border-bottom: 0; margin-bottom: 8px; }
+    .endereco b { display: block; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--destaque); }
 
     /* Rodapé */
-    footer {
-      background-color: var(--cor-principal);
-      color: white;
-      padding: var(--espaco-xl) var(--espaco-lg);
-      text-align: center;
+    .rodape { background: var(--destaque-escuro); color: var(--claro-sobre-escuro); border-radius: var(--raio-grande) var(--raio-grande) 0 0; margin-top: 40px; }
+    .rodape .bloco { padding-top: 48px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 20px; }
+    .rodape h2 { color: #fff; font-size: 1.8rem; }
+    .rodape small { font-size: .9rem; }
+
+    @keyframes entra {
+      from { opacity: .01; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
     }
 
-    .footer-content {
-      max-width: 1100px;
-      margin: 0 auto;
+    @media (min-width: 760px) {
+      .menu { display: flex; }
+      .topo { padding-left: 28px; }
+      .abertura { grid-template-columns: 1.3fr 1fr; gap: 56px; }
+      .tratamentos-grade { grid-template-columns: repeat(6, 1fr); }
+      .tratamento { grid-column: span 3; }
+      .tratamento.destaque { grid-column: span 6; display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; }
+      .tratamento.destaque svg { grid-row: span 2; width: 64px; height: 64px; }
+      .tratamento.destaque h3 { margin-top: 0; }
+      .horario-faixa .bloco { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 56px; }
+      .chegar { grid-template-columns: 1.2fr 1fr; gap: 32px; }
+      .rodape .bloco { grid-template-columns: 1fr auto; align-items: center; }
     }
 
-    .footer-content h3 {
-      font-family: var(--fonte-titulo);
-      margin-bottom: var(--espaco-md);
+    @media (min-width: 1000px) {
+      .tratamento { grid-column: span 2; }
+      .tratamento.destaque { grid-column: span 4; }
+      .tratamento:nth-child(2) { grid-column: span 2; }
     }
-
-    .footer-content p {
-      margin-bottom: var(--espaco-md);
-    }
-
-    .footer-whatsapp {
-      display: inline-block;
-      background-color: var(--cor-destaque);
-      color: white;
-      padding: var(--espaco-md) var(--espaco-lg);
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: var(--espaco-md);
-      box-shadow: 0 6px 18px rgba(107, 156, 191, 0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      min-height: 44px;
-      min-width: 44px;
-      font-size: clamp(1.1rem, 4vw, 1.3rem);
-    }
-    
-    .footer-whatsapp::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.05) 60%);
-      pointer-events: none;
-    }
-
-    .footer-whatsapp:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(107, 156, 191, 0.4);
-    }
-
-    /* Botão WhatsApp fixo */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background-color: var(--cor-destaque);
-      color: white;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(107, 156, 191, 0.4);
-      z-index: 999;
-      text-decoration: none;
-      transition: transform 0.3s ease;
-      font-size: 1.5rem;
-      min-height: 44px;
-      min-width: 44px;
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.1);
-    }
-
-    /* Animações */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    section {
-      animation: fadeInUp 0.6s ease forwards;
-      opacity: 0;
-    }
-
-    section:nth-child(1) { animation-delay: 0.1s; }
-    section:nth-child(2) { animation-delay: 0.2s; }
-    section:nth-child(3) { animation-delay: 0.3s; }
-    section:nth-child(4) { animation-delay: 0.4s; }
-    section:nth-child(5) { animation-delay: 0.5s; }
-    
-    .tratamento-card {
-      animation: fadeInUp 0.6s ease forwards;
-      opacity: 0;
-    }
-    
-    .tratamento-card:nth-child(1) { animation-delay: 0.6s; }
-    .tratamento-card:nth-child(2) { animation-delay: 0.7s; }
-    .tratamento-card:nth-child(3) { animation-delay: 0.8s; }
-    .tratamento-card:nth-child(4) { animation-delay: 0.9s; }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      section {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .hero h1 {
-        font-size: clamp(1.8rem, 6vw, 2.2rem);
-      }
-
-      .hero p {
-        font-size: clamp(1rem, 4vw, 1.2rem);
-      }
-
-      .tratamentos-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .whatsapp-button,
-      .footer-whatsapp,
-      .whatsapp-float {
-        font-size: clamp(1.1rem, 4vw, 1.3rem);
-        min-height: 44px;
-        min-width: 44px;
-      }
-
-      .mapa p,
-      .como-chegar p {
-        font-size: clamp(1rem, 4vw, 1.1rem);
-      }
+      html { scroll-behavior: auto; }
+      .topo, .abertura h1, .abertura .apoio, .abertura .botao, .painel-hoje { animation: none; }
+      .botao, .tratamento { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Topo fixo -->
-  <header>
-    <nav>
-      <div class="logo">Dr. Silva</div>
-      <div class="nav-links">
-        <a href="#inicio">Início</a>
-        <a href="#tratamentos">Tratamentos</a>
-        <a href="#horario">Horário</a>
-        <a href="#como-chegar">Como Chegar</a>
-      </div>
+  <header class="topo">
+    <a class="marca" href="#inicio">Consultório [CONFIRMAR nome]</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#horario">Horário</a>
+      <a href="#chegar">Como chegar</a>
     </nav>
+    <a class="botao pequeno" href="https://wa.me/5592000000000" target="_blank" rel="noopener">Agendar</a>
   </header>
 
-  <!-- Seção de abertura -->
-  <section id="inicio" class="hero">
-    <h1>Clínica Odontológica Especializada</h1>
-    <p>Serviços de qualidade com tecnologia de ponta, para uma saúde bucal impecável em Manaus.</p>
-    <a href="https://wa.me/5592999999999" target="_blank" class="whatsapp-button">Agendar Consulta</a>
-  </section>
-
-  <!-- Seção de tratamentos -->
-  <section id="tratamentos" class="tratamentos">
-    <h2 class="section-title">Nossos Tratamentos</h2>
-    <div class="tratamentos-grid">
-      <div class="tratamento-card">
-        <h3>Limpeza Dental</h3>
-        <p>Manutenção preventiva para garantir a saúde bucal e prevenir doenças.</p>
+  <main>
+    <section class="bloco abertura" id="inicio">
+      <div class="recorte" aria-hidden="true">
+        <span class="mancha" style="width:320px;height:320px;background:var(--apoio-claro);top:60px;right:-80px"></span>
+        <span class="mancha" style="width:260px;height:260px;background:#bfe0d8;bottom:-60px;left:-80px"></span>
       </div>
-      <div class="tratamento-card">
-        <h3>Restauração</h3>
-        <p>Tratamento para reparar dentes danificados com materiais biocompatíveis.</p>
+      <div>
+        <h1>Dentista perto de casa, em Manaus</h1>
+        <p class="apoio">Consulta com hora marcada, conversa clara sobre o tratamento e atendimento de segunda a sábado.</p>
+        <a class="botao" href="https://wa.me/5592000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
       </div>
-      <div class="tratamento-card">
-        <h3>Ortodontia</h3>
-        <p>Correção da posição dos dentes com aparelhos ortodônticos modernos.</p>
+      <aside class="painel-hoje">
+        <h2>Primeira consulta</h2>
+        <p>Você conta o que sente, o dentista examina e explica as opções antes de qualquer procedimento. Valores: [CONFIRMAR].</p>
+      </aside>
+    </section>
+
+    <section class="bloco" id="tratamentos">
+      <h2>Tratamentos feitos no consultório</h2>
+      <div class="tratamentos-grade">
+        <article class="tratamento destaque">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-4-3-12-2-13 6-.8 6 2 10 3 16 .7 4 1.500 8 4 8s2.500-7 6-7 3.500 7 6 7 3.300-4 4-8c1-6 3.800-10 3-16-1-8-9-9-13-6z"/></svg>
+          <h3>Limpeza e prevenção</h3>
+          <p>Remoção de tártaro, polimento e orientação de escovação. É a consulta de rotina que evita a maior parte das dores.</p>
+        </article>
+        <article class="tratamento">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M17 24h14M24 17v14"/></svg>
+          <h3>Restauração</h3>
+          <p>Conserto de cáries e dentes quebrados com resina da cor do seu dente.</p>
+        </article>
+        <article class="tratamento">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M16 14c0 8 4 10 8 10s8-2 8-10M18 34h12"/></svg>
+          <h3>Tratamento de canal</h3>
+          <p>Para dente com dor forte ou inflamado. Alivia e permite manter o dente.</p>
+        </article>
+        <article class="tratamento">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36M6 28h36"/><rect x="10" y="16" width="6" height="16" rx="2"/><rect x="21" y="16" width="6" height="16" rx="2"/><rect x="32" y="16" width="6" height="16" rx="2"/></svg>
+          <h3>Aparelho ortodôntico</h3>
+          <p>Avaliação e acompanhamento mensal para alinhar os dentes.</p>
+        </article>
+        <article class="tratamento">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8h16c0 8-2 12-2 18l-2 14h-8l-2-14c0-6-2-10-2-18z"/></svg>
+          <h3>Implante</h3>
+          <p>Reposição de dente perdido. Primeiro uma avaliação com exame para saber se o seu caso permite.</p>
+        </article>
       </div>
-      <div class="tratamento-card">
-        <h3>Implantes</h3>
-        <p>Solução definitiva para substituição de dentes ausentes com alta durabilidade.</p>
+      <p class="aviso">Preços e convênios aceitos: [CONFIRMAR].</p>
+    </section>
+
+    <section class="horario-faixa" id="horario">
+      <div class="recorte" aria-hidden="true">
+        <span class="mancha" style="width:260px;height:260px;background:#ffffff;opacity:.6;top:-80px;left:30%"></span>
       </div>
-    </div>
-  </section>
+      <div class="bloco">
+        <div class="horario-texto">
+          <h2>Horário de atendimento</h2>
+          <p>Atendimento com hora marcada. Mande mensagem e a recepção responde com os horários livres. Horários abaixo: [CONFIRMAR].</p>
+        </div>
+        <ul class="horario-lista">
+          <li><span>Segunda a sexta</span><strong>8h às 18h</strong></li>
+          <li><span>Sábado</span><strong>8h às 12h</strong></li>
+          <li><span>Domingo e feriados</span><strong>Fechado</strong></li>
+        </ul>
+      </div>
+    </section>
 
-  <!-- Horário de atendimento -->
-  <section id="horario" class="horario">
-    <h2>Horário de Atendimento</h2>
-    <ul>
-      <li>Segunda a Sexta: 8h às 18h</li>
-      <li>Sábado: 8h às 12h</li>
-      <li>Domingo: Fechado</li>
-    </ul>
-  </section>
+    <section class="bloco" id="chegar">
+      <div class="recorte" aria-hidden="true">
+        <span class="mancha" style="width:300px;height:300px;background:#bfe0d8;bottom:-100px;right:-80px"></span>
+      </div>
+      <h2>Como chegar ao consultório</h2>
+      <div class="chegar">
+        <div class="mapa" role="img" aria-label="Espaço reservado para o mapa">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>
+            Mapa do bairro: [CONFIRMAR]
+          </div>
+        </div>
+        <div class="endereco">
+          <p><b>Endereço</b>[CONFIRMAR rua, número e bairro], Manaus, AM</p>
+          <p><b>Ponto de referência</b>[CONFIRMAR]</p>
+          <p><b>WhatsApp</b>[CONFIRMAR número]</p>
+          <a class="botao" href="https://wa.me/5592000000000" target="_blank" rel="noopener">Perguntar como chegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Como chegar -->
-  <section id="como-chegar" class="como-chegar">
-    <h2 class="section-title">Como Chegar</h2>
-    <div class="mapa">
-      <p>Mapa da Clínica Odontológica Dr. Silva</p>
-    </div>
-    <p><strong>Endereço:</strong> Rua das Flores, 123 - Centro, Manaus/AM</p>
-    <p><strong>Telefone:</strong> (92) 99999-9999</p>
-  </section>
-
-  <!-- Rodapé -->
-  <footer>
-    <div class="footer-content">
-      <h3>Clínica Odontológica Dr. Silva</h3>
-      <p>Rua das Flores, 123 - Centro, Manaus/AM</p>
-      <p>(92) 99999-9999</p>
-      <a href="https://wa.me/5592999999999" target="_blank" class="footer-whatsapp">WhatsApp</a>
+  <footer class="rodape">
+    <div class="bloco">
+      <div>
+        <h2>Marque sua consulta</h2>
+        <p>Responde de segunda a sábado, nos horários de atendimento.</p>
+        <small>Dentista responsável e CRO: [CONFIRMAR]</small>
+      </div>
+      <a class="botao claro" href="https://wa.me/5592000000000" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
     </div>
   </footer>
-
-  <!-- Botão WhatsApp fixo -->
-  <a href="https://wa.me/5592999999999" target="_blank" class="whatsapp-float">💬</a>
 </body>
 </html>
