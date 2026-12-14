@@ -233,6 +233,53 @@
       }
     }
 
+
+    html { scroll-behavior: smooth; }
+    a { color: var(--cor-destaque); text-underline-offset: 3px; }
+    a:hover { color: var(--cor-destaque-forte); }
+    a:focus-visible { outline: 3px solid var(--cor-apoio); outline-offset: 2px; border-radius: 4px; }
+    body { position: relative; overflow-x: hidden; }
+    .mancha { position: fixed; border-radius: 50%; filter: blur(70px); opacity: 0.45; z-index: -1; pointer-events: none; }
+    .mancha-a { width: 380px; height: 380px; background: var(--cor-apoio); top: -120px; right: -100px; }
+    .mancha-b { width: 320px; height: 320px; background: #e3cfa6; bottom: 8%; left: -120px; }
+    .mancha-c { width: 240px; height: 240px; background: #bcd8c9; top: 45%; right: -90px; }
+    .barra {
+      position: sticky; top: max(12px, env(safe-area-inset-top)); z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+      margin-top: var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+      min-height: 52px; border-radius: var(--raio-pill);
+      background: rgba(251, 252, 249, 0.8); backdrop-filter: blur(10px);
+      border: 1px solid var(--cor-borda);
+    }
+    .barra strong { font-family: var(--fonte-titulo); font-size: 1.15rem; }
+    .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); font-weight: 600; text-decoration: none; border-radius: var(--raio-pill); }
+    .barra a:hover { background: rgba(45, 106, 79, 0.1); }
+    .painel { display: grid; gap: var(--space-4); align-items: start; }
+    .lateral {
+      background: var(--cor-destaque-forte); color: #e4efe9;
+      border-radius: 32px; padding: var(--space-4);
+      box-shadow: 0 10px 24px rgba(30, 74, 58, 0.25);
+    }
+    .lateral h2 { font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 2vw + 1rem, 1.8rem); font-weight: 600; line-height: 1.2; }
+    .lateral h2::after { content: ""; display: block; width: 48px; height: 3px; margin: var(--space-2) 0 var(--space-3); background: #e3cfa6; border-radius: var(--raio-pill); }
+    .trilho { height: 12px; border-radius: var(--raio-pill); background: rgba(255,255,255,0.18); overflow: hidden; }
+    .trilho span { display: block; height: 100%; width: 0; background: #e3cfa6; border-radius: var(--raio-pill); transition: width 0.5s ease; }
+    .lateral .percentual { margin-top: var(--space-2); font-size: 16px; }
+    .lateral .atencao { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed rgba(228, 239, 233, 0.4); font-size: 16px; }
+    .lateral .atencao ul { margin: var(--space-2) 0 0 var(--space-3); }
+    .lateral .atencao li { margin-bottom: var(--space-1); }
+    .principal h2.secao { font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 2vw + 1rem, 1.8rem); font-weight: 600; }
+    .rodape { padding: var(--space-4) 0 var(--space-5); color: var(--cor-texto-suave); font-size: 16px; }
+    .rodape p { padding-top: var(--space-3); border-top: 1px dashed var(--cor-borda); max-width: 70ch; }
+    .resumo { grid-template-columns: repeat(2, 1fr); }
+    .resumo-cartao { border-radius: 28px; }
+    .resumo-cartao:nth-child(even) { border-radius: 28px 28px 28px 8px; }
+    .tarefa { border-radius: 24px; }
+    @media (min-width: 900px) {
+      .painel { grid-template-columns: 320px 1fr; }
+      .lateral { position: sticky; top: 88px; }
+    }
+
     @media (min-width: 720px) {
       .resumo {
         grid-template-columns: repeat(4, 1fr);
@@ -248,7 +295,14 @@
   </style>
 </head>
 <body>
+  <div class="mancha mancha-a"></div>
+  <div class="mancha mancha-b"></div>
+  <div class="mancha mancha-c"></div>
   <div class="container">
+    <div class="barra">
+      <strong>Bancada</strong>
+      <a href="../../index.html">Voltar à loja</a>
+    </div>
     <header class="topo">
       <h1>Tarefas da semana</h1>
       <p>O que está na bancada agora. Filtre pela situação para ver o que precisa de atenção primeiro.</p>
@@ -273,6 +327,18 @@
       </div>
     </section>
 
+    <div class="painel">
+    <aside class="lateral" aria-label="Andamento da semana">
+      <h2>Andamento</h2>
+      <div class="trilho" role="progressbar" aria-label="Tarefas feitas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="trilho"><span id="barra-feita"></span></div>
+      <p class="percentual" id="percentual"></p>
+      <div class="atencao">
+        <p>Precisam de atenção primeiro:</p>
+        <ul id="atencao"></ul>
+      </div>
+    </aside>
+    <main class="principal">
+    <h2 class="secao">Lista da semana</h2>
     <nav class="filtro" aria-label="Filtrar tarefas por situação">
       <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
       <button type="button" data-filtro="feita" aria-pressed="false">Feitas</button>
@@ -281,6 +347,11 @@
     </nav>
 
     <ul class="lista" id="lista-tarefas"></ul>
+    </main>
+    </div>
+    <footer class="rodape">
+      <p>Dados de exemplo para testar o painel. Para usar de verdade, troque a lista de tarefas no começo do script, dentro deste mesmo arquivo.</p>
+    </footer>
   </div>
 
   <script>
@@ -307,6 +378,21 @@
       document.getElementById("qtd-feita").textContent = tarefas.filter(function (t) { return t.situacao === "feita"; }).length;
       document.getElementById("qtd-andamento").textContent = tarefas.filter(function (t) { return t.situacao === "andamento"; }).length;
       document.getElementById("qtd-atrasada").textContent = tarefas.filter(function (t) { return t.situacao === "atrasada"; }).length;
+    }
+
+    function atualizarAndamento() {
+      var feitas = tarefas.filter(function (t) { return t.situacao === "feita"; }).length;
+      var pct = Math.round((feitas / tarefas.length) * 100);
+      document.getElementById("barra-feita").style.width = pct + "%";
+      document.getElementById("trilho").setAttribute("aria-valuenow", pct);
+      document.getElementById("percentual").textContent = feitas + " de " + tarefas.length + " tarefas feitas (" + pct + "%)";
+      var ul = document.getElementById("atencao");
+      ul.innerHTML = "";
+      tarefas.filter(function (t) { return t.situacao === "atrasada"; }).forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = t.titulo;
+        ul.appendChild(li);
+      });
     }
 
     function mostrarTarefas(filtro) {
@@ -358,6 +444,7 @@
     });
 
     atualizarResumo();
+    atualizarAndamento();
     mostrarTarefas("todas");
   </script>
 </body>
