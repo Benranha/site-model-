@@ -1,0 +1,439 @@
+:root {
+  --cor-principal: #8B4513; /* Marrom claro */
+  --cor-apoio: #A0522D; /* Marrom médio */
+  --cor-destaque: #CD853F; /* Bege */
+  --cor-texto: #333;
+  --cor-fundo: #f9f5f0;
+  --fonte-titulo: 'Playfair Display', serif;
+  --fonte-texto: 'IBM Plex Sans', sans-serif;
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 16px;
+  --espaco-lg: 24px;
+  --espaco-xl: 40px;
+  --espaco-xxl: 64px;
+  --borda-arredondada: 12px;
+  --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  padding-bottom: var(--espaco-xxl);
+}
+
+/* Topo fixo em cápsula */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--espaco-medio);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(139, 106, 82, 0.1);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+}
+
+header .logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--cor-principal);
+  text-decoration: none;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--espaco-medio);
+}
+
+header nav a {
+  color: var(--cor-principal);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: var(--cor-apoio);
+}
+
+/* Seção de abertura */
+.secao-abertura {
+  padding-top: calc(var(--espaco-xxl) + 80px);
+  padding-bottom: var(--espaco-xl);
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.secao-abertura h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: var(--espaco-pequeno);
+  color: var(--cor-principal);
+  position: relative;
+}
+
+.secao-abertura h1::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: var(--cor-principal);
+  margin: var(--espaco-pequeno) auto;
+}
+
+.secao-abertura p {
+  font-size: 1.1rem;
+  margin-bottom: var(--espaco-extra);
+  color: var(--cor-texto-claro);
+}
+
+.secao-abertura .botao-principal {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  background-color: var(--cor-principal);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(139, 106, 82, 0.2);
+  transition: all 0.3s ease;
+}
+
+.secao-abertura .botao-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(139, 106, 82, 0.3);
+}
+
+/* Seção de tamanhos de caçamba */
+.secao-tamanhos {
+  padding: var(--espaco-xl) var(--espaco-md);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.secao-tamanhos h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: var(--espaco-extra);
+  color: var(--cor-principal);
+  text-align: center;
+}
+
+.secao-tamanhos h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--cor-principal);
+  margin: var(--espaco-pequeno) auto;
+}
+
+.card {
+  background-color: white;
+  border-radius: var(--borda-arredondada);
+  padding: var(--espaco-lg);
+  box-shadow: var(--sombra-card);
+  border: 1px dashed var(--cor-apoio);
+  transition: transform 0.3s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 10px,
+    var(--cor-apoio) 10px,
+    var(--cor-apoio) 12px
+  );
+}
+
+.cartao-tamanho h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  margin-bottom: var(--espaco-pequeno);
+  color: var(--cor-principal);
+}
+
+.cartao-tamanho p {
+  margin-bottom: var(--espaco-medio);
+}
+
+/* Seção do que pode e não pode jogar */
+.secao-regras {
+  padding: var(--espaco-xl) var(--espaco-md);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.secao-regras h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: var(--espaco-extra);
+  color: var(--cor-principal);
+  text-align: center;
+}
+
+.secao-regras h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--cor-principal);
+  margin: var(--espaco-pequeno) auto;
+}
+
+.card {
+  background-color: white;
+  border-radius: var(--borda-arredondada);
+  padding: var(--espaco-lg);
+  box-shadow: var(--sombra-card);
+  border: 1px dashed var(--cor-apoio);
+  transition: transform 0.3s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 10px,
+    var(--cor-apoio) 10px,
+    var(--cor-apoio) 12px
+  );
+}
+
+.cartao-regra h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  margin-bottom: var(--espaco-pequeno);
+  color: var(--cor-principal);
+}
+
+.cartao-regra ul {
+  margin-bottom: var(--espaco-medio);
+  padding-left: var(--espaco-medio);
+}
+
+.cartao-regra li {
+  margin-bottom: var(--espaco-pequeno);
+}
+
+/* Seção de bairros atendidos */
+.secao-bairros {
+  padding: var(--espaco-extra) var(--espaco-medio);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.secao-bairros h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: var(--espaco-extra);
+  color: var(--cor-principal);
+  text-align: center;
+}
+
+.secao-bairros h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--cor-principal);
+  margin: var(--espaco-pequeno) auto;
+}
+
+.card {
+  background-color: white;
+  border-radius: var(--borda-arredondada);
+  padding: var(--espaco-lg);
+  box-shadow: var(--sombra-card);
+  border: 1px dashed var(--cor-apoio);
+  transition: transform 0.3s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 10px,
+    var(--cor-apoio) 10px,
+    var(--cor-apoio) 12px
+  );
+}
+
+.cartao-bairro h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  margin-bottom: var(--espaco-pequeno);
+  color: var(--cor-principal);
+}
+
+.cartao-bairro p {
+  margin-bottom: var(--espaco-medio);
+}
+
+/* Seção de pedido de orçamento */
+.secao-orcamento {
+  padding: var(--espaco-extra) var(--espaco-medio);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.secao-orcamento h2 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: var(--espaco-extra);
+  color: var(--cor-principal);
+  text-align: center;
+}
+
+.secao-orcamento h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--cor-principal);
+  margin: var(--espaco-pequeno) auto;
+}
+
+.formulario-orcamento {
+  background-color: white;
+  border-radius: 24px;
+  padding: var(--espaco-extra);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.formulario-orcamento label {
+  display: block;
+  margin-bottom: var(--espaco-pequeno);
+  font-weight: 600;
+}
+
+.formulario-orcamento input,
+.formulario-orcamento textarea,
+.formulario-orcamento select {
+  width: 100%;
+  padding: var(--espaco-medio);
+  margin-bottom: var(--espaco-medio);
+  border: 1px solid var(--cor-apoio);
+  border-radius: 8px;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+}
+
+.formulario-orcamento button {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  background-color: var(--cor-principal);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.formulario-orcamento button:hover {
+  background-color: #755a45;
+}
+
+/* Rodapé */
+footer {
+  padding: var(--espaco-extra) var(--espaco-medio);
+  text-align: center;
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-claro);
+  position: relative;
+}
+
+footer p {
+  margin-bottom: var(--espaco-medio);
+}
+
+footer a {
+  color: var(--cor-apoio);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: white;
+}
+
+/* Responsividade */
+@media (max-width: 720px) {
+  header {
+    flex-direction: column;
+    gap: var(--espaco-medio);
+    text-align: center;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .secao-abertura h1 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  .cartao-tamanho,
+  .cartao-regra,
+  .cartao-bairro {
+    margin-bottom: var(--espaco-medio);
+  }
+
+  .formulario-orcamento {
+    padding: var(--espaco-extra) var(--espaco-medio);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .botao-principal,
+  .botao-principal:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
