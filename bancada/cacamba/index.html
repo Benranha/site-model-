@@ -24,13 +24,14 @@
   --espaco:clamp(16px,4vw,32px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{font-family:var(--fonte-texto);font-size:1rem;line-height:1.65;background:var(--fundo);color:var(--texto);overflow-x:hidden;position:relative}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--fonte-texto);font-size:1rem;line-height:1.65;background:var(--fundo);color:var(--texto);position:relative}
 a{color:var(--destaque-escuro)}
 a:hover{color:var(--apoio)}
 :focus-visible{outline:3px solid var(--apoio);outline-offset:3px}
 
-.mancha{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+.manchas{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.mancha{position:absolute;border-radius:50%;filter:blur(70px)}
 .mancha-1{width:360px;height:360px;background:#e9a56f;opacity:.45;top:40px;right:-120px}
 .mancha-2{width:320px;height:320px;background:#9cc3b3;opacity:.4;top:1100px;left:-140px}
 .mancha-3{width:340px;height:340px;background:#e9a56f;opacity:.3;top:2200px;right:-140px}
@@ -105,9 +106,11 @@ footer p+p{margin-top:6px}
 </style>
 </head>
 <body>
+<div class="manchas">
 <div class="mancha mancha-1"></div>
 <div class="mancha mancha-2"></div>
 <div class="mancha mancha-3"></div>
+</div>
 
 <header class="topo">
   <a href="#inicio" class="logo">Caçamba Manaus</a>
