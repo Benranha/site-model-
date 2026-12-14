@@ -10,305 +10,82 @@ html {
   scroll-behavior: smooth;
 }
 
-:root {
-  --cor-principal: #2d6a4f;
-  --cor-apoio: #4a8a6a;
-  --cor-fundo: #f8f4f0;
-  --cor-texto: #3a322d;
-  --cor-texto-claro: #5a504a;
-  --espaco-pequeno: 8px;
-  --espaco-medio: 16px;
-  --espaco-grande: 24px;
-  --espaco-extra: 40px;
-  --espaco-max: 64px;
-  --fonte-titulo: 'Newsreader', serif;
-  --fonte-texto: 'Plus Jakarta Sans', sans-serif;
-}
-
 body {
-  font-family: var(--fonte-texto);
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
   line-height: 1.6;
-  padding-bottom: var(--espaco-max);
 }
 
-/* Estilos específicos para a página de cactos */
-body.pagina-cactos {
-  background-color: var(--cor-fundo);
-}
-
-/* Topo fixo em cápsula */
-body.pagina-cactos header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: var(--espaco-medio);
-  background-color: rgba(248, 244, 240, 0.85);
-  backdrop-filter: blur(12px);
-  border-radius: 999px;
-  margin: 0 var(--espaco-medio);
-  display: flex;
-  justify-content: center;
-  z-index: 100;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
-}
-
-body.pagina-cactos header nav a {
-  margin: 0 var(--espaco-pequeno);
-  color: var(--cor-principal);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-body.pagina-cactos header nav a:hover {
-  color: var(--cor-apoio);
-}
-
-/* Seção de abertura */
-body.pagina-cactos .secao-abertura {
-  padding-top: calc(var(--espaco-max) + 80px);
-  padding-bottom: var(--espaco-max);
-  text-align: center;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-body.pagina-cactos .secao-abertura h1 {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  margin-bottom: var(--espaco-medio);
-  color: var(--cor-principal);
-  line-height: 1.1;
-}
-
-body.pagina-cactos .secao-abertura p {
-  font-size: 1.1rem;
-  color: var(--cor-texto-claro);
-  margin-bottom: var(--espaco-extra);
-}
-
-/* Botão principal em pílula */
-body.pagina-cactos .botao-principal {
-  display: inline-block;
-  background-color: var(--cor-principal);
-  color: white;
-  border: none;
-  padding: 0.8rem 2rem;
-  font-size: 1rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
-}
-
-body.pagina-cactos .botao-principal:hover {
-  background-color: var(--cor-apoio);
-  transform: translateY(-2px);
-}
-
-/* Grade de mudas */
-body.pagina-cactos .secao-mudas {
-  padding: var(--espaco-max) var(--espaco-medio);
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-body.pagina-cactos .secao-mudas h2 {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.8rem, 5vw, 2.5rem);
-  margin-bottom: var(--espaco-extra);
-  color: var(--cor-principal);
+.produto {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
-body.pagina-cactos .mudas-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espaco-extra);
-}
-
-@media (min-width: 720px) {
-  body.pagina-cactos .mudas-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-body.pagina-cactos .muda-card {
-  background-color: white;
-  border-radius: 24px;
-  padding: var(--espaco-extra);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-body.pagina-cactos .muda-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
+.produto img {
   width: 100%;
-  height: 1px;
-  background: repeating-linear-gradient(
-    to right,
-    transparent,
-    transparent 10px,
-    #ccc 10px,
-    #ccc 12px
-  );
+  max-width: 600px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
 }
 
-body.pagina-cactos .muda-card h3 {
-  font-family: var(--fonte-titulo);
-  font-size: 1.4rem;
-  margin-bottom: var(--espaco-medio);
-  color: var(--cor-principal);
+.produto h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #2d6a4f;
 }
 
-body.pagina-cactos .muda-card p {
-  color: var(--cor-texto-claro);
-  margin-bottom: var(--espaco-medio);
-}
-
-/* Seção de cuidados */
-body.pagina-cactos .secao-cuidados {
-  padding: var(--espaco-max) var(--espaco-medio);
-  max-width: 1000px;
-  margin: 0 auto;
-  background-color: white;
-  border-radius: 24px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-}
-
-body.pagina-cactos .secao-cuidados h2 {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.8rem, 5vw, 2.5rem);
-  margin-bottom: var(--espaco-extra);
-  color: var(--cor-principal);
-  text-align: center;
-}
-
-body.pagina-cactos .cuidados-lista {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-extra);
-}
-
-body.pagina-cactos .cuidado-item {
-  padding: var(--espaco-extra);
-  border-left: 4px solid var(--cor-apoio);
-  background-color: rgba(45, 106, 79, 0.05);
-  border-radius: 16px;
-}
-
-body.pagina-cactos .cuidado-item h3 {
-  font-family: var(--fonte-titulo);
-  font-size: 1.3rem;
-  margin-bottom: var(--espaco-pequeno);
-  color: var(--cor-principal);
-}
-
-body.pagina-cactos .cuidado-item p {
-  color: var(--cor-texto-claro);
-}
-
-/* Seção de contato */
-body.pagina-cactos .secao-contato {
-  padding: var(--espaco-max) var(--espaco-medio);
-  text-align: center;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-body.pagina-cactos .secao-contato h2 {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.8rem, 5vw, 2.5rem);
-  margin-bottom: var(--espaco-extra);
-  color: var(--cor-principal);
-}
-
-body.pagina-cactos .secao-contato p {
+.descricao {
   font-size: 1.1rem;
-  color: var(--cor-texto-claro);
-  margin-bottom: var(--espaco-extra);
+  margin-bottom: 1.5rem;
+  color: #555;
 }
 
-body.pagina-cactos .botao-whatsapp {
-  display: inline-block;
-  background-color: #25D366;
+.botao-compra {
+  background-color: #2d6a4f;
   color: white;
   border: none;
-  padding: 0.8rem 2rem;
+  padding: 0.8rem 1.5rem;
   font-size: 1rem;
-  border-radius: 999px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: background-color 0.3s ease;
 }
 
-body.pagina-cactos .botao-whatsapp:hover {
-  background-color: #128C7E;
-  transform: translateY(-2px);
+.botao-compra:hover {
+  background-color: #1e4a3a;
 }
 
-/* Rodapé */
-body.pagina-cactos footer {
-  padding: var(--espaco-extra) var(--espaco-medio);
+.produto a {
+  display: inline-block;
+  margin-left: 1rem;
+  color: #2d6a4f;
+}
+
+#detalhes {
+  max-width: 800px;
+  min-height: 100vh;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   text-align: center;
-  font-size: 0.9rem;
-  color: var(--cor-texto-claro);
-  background-color: rgba(248, 244, 240, 0.7);
 }
 
-/* Animar ao rolar */
-body.pagina-cactos .secao-abertura,
-body.pagina-cactos .secao-mudas,
-body.pagina-cactos .secao-cuidados,
-body.pagina-cactos .secao-contato {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+#detalhes h2 {
+  margin-bottom: 1rem;
+  color: #2d6a4f;
 }
 
-body.pagina-cactos .secao-abertura.visible,
-body.pagina-cactos .secao-mudas.visible,
-body.pagina-cactos .secao-cuidados.visible,
-body.pagina-cactos .secao-contato.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Responsividade */
-@media (max-width: 720px) {
-  body.pagina-cactos .mudas-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  body.pagina-cactos .botao-principal,
-  body.pagina-cactos .botao-whatsapp {
-    padding: 0.9rem 2.2rem;
-    font-size: 1.05rem;
-    min-height: 44px;
-    min-width: 44px;
-  }
-}
-
-/* Para reduzir movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  
-  .muda-card,
-  .botao-principal,
-  .botao-whatsapp,
-  header nav a {
-    transition: none;
-  }
 }
-
-/* Fontes */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');

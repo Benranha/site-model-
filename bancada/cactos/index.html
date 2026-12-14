@@ -1,95 +1,212 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Espinho Verde | Cactos e Suculentas de Manaus</title>
-  <link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espinho Verde | Cactos e suculentas de Manaus</title>
+<meta name="description" content="Espinho Verde: mudas de cactos e suculentas de Manaus, dicas de cuidado e pedido pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#2f6b4f; --verde-escuro:#1f4a37; --apoio:#c9694a; --apoio-escuro:#a8512f;
+  --fundo:#f3efe4; --papel:#faf7ee; --texto:#2a3a31; --texto-suave:#4d5e54;
+  --linha:#b9c4b4; --mancha-1:#cfe0c4; --mancha-2:#f0d2bd;
+  --fonte-titulo:'Fraunces',Georgia,serif; --fonte-texto:'Plus Jakarta Sans',system-ui,sans-serif;
+  --raio:28px; --sombra:0 10px 28px rgba(47,107,79,.14);
+  --esp-1:8px; --esp-2:16px; --esp-3:24px; --esp-4:40px; --esp-5:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--fonte-texto);font-size:17px;line-height:1.65;background:var(--fundo);color:var(--texto);position:relative;overflow-x:hidden}
+a{color:var(--verde);text-underline-offset:3px}
+a:hover{color:var(--apoio-escuro)}
+a:focus-visible,.botao:focus-visible{outline:3px solid var(--apoio);outline-offset:3px}
+.manchas{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.mancha{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.m1{width:380px;height:380px;background:var(--mancha-1);top:-60px;right:-120px}
+.m2{width:300px;height:300px;background:var(--mancha-2);top:420px;left:-140px}
+.m3{width:340px;height:340px;background:var(--mancha-1);bottom:-100px;left:30%}
+.topo{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;z-index:10;max-width:760px;margin:0 auto;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--esp-2);
+  padding:4px 10px 4px 20px;border-radius:999px;background:rgba(250,247,238,.85);backdrop-filter:blur(12px);box-shadow:var(--sombra)}
+.marca{font-family:var(--fonte-titulo);font-weight:700;font-size:1.15rem;color:var(--verde-escuro);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.topo nav{display:flex;gap:2px}
+.topo nav a{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem}
+.topo nav a:hover{background:var(--mancha-1);color:var(--verde-escuro)}
+main{position:relative}
+section{position:relative;padding:var(--esp-5) var(--esp-3);max-width:1060px;margin:0 auto}
+h1,h2,h3{font-family:var(--fonte-titulo);color:var(--verde-escuro);line-height:1.12}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);margin-bottom:var(--esp-3)}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);margin-bottom:var(--esp-4)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--apoio);margin-top:var(--esp-2)}
+h3{font-size:1.3rem;margin-bottom:var(--esp-1)}
+.abertura{padding-top:150px;display:grid;gap:var(--esp-4);align-items:center}
+.abertura p{font-size:1.15rem;color:var(--texto-suave);max-width:34em;margin-bottom:var(--esp-3)}
+.abertura .acoes{display:flex;flex-wrap:wrap;gap:var(--esp-2)}
+.vaso{width:min(100%,300px);justify-self:center;filter:drop-shadow(0 14px 18px rgba(31,74,55,.18))}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;
+  background:var(--verde);color:var(--papel);font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(47,107,79,.35);
+  transition:background .25s,transform .25s}
+.botao:hover{background:var(--verde-escuro);color:var(--papel);transform:translateY(-2px)}
+.botao.zap{background:var(--apoio-escuro);box-shadow:0 8px 20px rgba(168,81,47,.35)}
+.botao.zap:hover{background:#8a3f20}
+.botao.leve{background:transparent;color:var(--verde-escuro);box-shadow:inset 0 0 0 2px var(--verde)}
+.botao.leve:hover{background:var(--mancha-1);color:var(--verde-escuro)}
+.grade{display:grid;gap:var(--esp-3)}
+.cartao{background:var(--papel);border-radius:var(--raio);padding:var(--esp-3);box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .25s}
+.cartao:hover{transform:translateY(-4px)}
+.cartao svg{width:64px;height:64px;margin-bottom:var(--esp-2)}
+.cartao .nome-sci{font-style:italic;font-size:.95rem;color:var(--texto-suave);margin-bottom:var(--esp-2)}
+.cartao .detalhe{border-top:1px dashed var(--linha);margin-top:auto;padding-top:var(--esp-2);display:flex;flex-direction:column;gap:var(--esp-2)}
+.cartao .preco{font-size:.95rem;color:var(--texto-suave)}
+.cartao .botao{min-height:48px;padding:0 20px;font-size:.95rem}
+.cuidados{display:grid;gap:var(--esp-4)}
+.painel{background:var(--papel);border-radius:60px 24px 60px 24px;padding:var(--esp-4) var(--esp-3);box-shadow:var(--sombra)}
+.painel dl>div{padding:var(--esp-2) 0;border-top:1px dashed var(--linha)}
+.painel dl>div:first-child{border-top:0;padding-top:0}
+.painel dt{font-family:var(--fonte-titulo);font-weight:700;font-size:1.2rem;color:var(--verde-escuro)}
+.passos{list-style:none;counter-reset:p;display:grid;gap:var(--esp-3);align-content:start}
+.passos li{counter-increment:p;padding-left:56px;position:relative}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
+  background:var(--apoio-escuro);color:var(--papel);font-family:var(--fonte-titulo);font-weight:700;display:grid;place-items:center}
+.passos strong{display:block;font-family:var(--fonte-titulo);font-size:1.15rem;color:var(--verde-escuro)}
+.contato{background:var(--verde-escuro);color:#dbe6dc;border-radius:48px;margin:var(--esp-4) auto;padding:var(--esp-5) var(--esp-3);display:grid;gap:var(--esp-3)}
+.contato h2{color:var(--papel)}
+.contato p{max-width:34em}
+.contato a:not(.botao){color:#f0d2bd}
+.contato .botao.zap{align-self:start;justify-self:start}
+.contato .aviso{font-size:.95rem;color:#b7c9ba;border-top:1px dashed #5d8571;padding-top:var(--esp-2)}
+footer{padding:var(--esp-4) var(--esp-3) calc(var(--esp-4) + env(safe-area-inset-bottom));text-align:center;color:var(--texto-suave);font-size:.95rem}
+.entra{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.entra.visivel{opacity:1;transform:none}
+@media (min-width:700px){
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .cuidados{grid-template-columns:1.1fr .9fr}
+  .abertura{grid-template-columns:1.4fr .8fr}
+  .contato{padding:var(--esp-5) var(--esp-4);width:calc(100% - 48px)}
+}
+@media (min-width:1000px){
+  .grade{grid-template-columns:repeat(4,1fr)}
+  .cartao:nth-child(even){margin-top:var(--esp-4)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .entra{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="pagina-cactos">
-  <header>
-    <nav>
-      <a href="#inicio">Espinho Verde</a>
-      <a href="#mudas">Mudas</a>
-      <a href="#cuidados">Cuidados</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
+<body>
+<div class="manchas"><div class="mancha m1"></div><div class="mancha m2"></div><div class="mancha m3"></div></div>
 
-  <main>
-    <section class="secao-abertura" id="inicio">
-      <h1>Cactos e suculentas com a alma da Amazônia</h1>
-      <p>Mudas cultivadas com cuidado em Manaus, adaptadas ao clima úmido e ao seu espaço, seja ele interno ou externo.</p>
-      <a href="#mudas" class="botao-principal">Ver mudas disponíveis</a>
-    </section>
+<header class="topo">
+  <a class="marca" href="#inicio">Espinho Verde</a>
+  <nav aria-label="Seções">
+    <a href="#mudas">Mudas</a>
+    <a href="#cuidados">Cuidados</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
 
-    <section class="secao-mudas" id="mudas">
-      <h2>Mudas para levar para casa</h2>
-      <div class="mudas-grid">
-        <article class="muda-card">
-          <h3>Echinopsis subdenudata</h3>
-          <p>Cacto de flores grandes e delicadas, ideal para ambientes com luz indireta. Altura média de 10 cm.</p>
-          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Echinopsis subdenudata" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-        </article>
-        <article class="muda-card">
-          <h3>Graptopetalum paraguayense</h3>
-          <p>Suculenta com folhas prateadas que ganham tons de rosa ao sol. Perfecta para vasos suspensos.</p>
-          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Graptopetalum paraguayense" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-        </article>
-        <article class="muda-card">
-          <h3>Mammillaria elongata</h3>
-          <p>Cacto pequeno, de crescimento rápido, com espinhos suaves e flores rosa-claro na primavera.</p>
-          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Mammillaria elongata" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-        </article>
-        <article class="muda-card">
-          <h3>Senecio rowleyanus</h3>
-          <p>Conhecida como "pé de bolas", tem folhas esféricas verdes que lembram pingos d'água. Muito decorativa.</p>
-          <a href="https://wa.me/5592999999999?text=Olá, quero informações sobre a Senecio rowleyanus" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-        </article>
+<main>
+  <section class="abertura" id="inicio">
+    <div class="entra">
+      <h1>Cactos e suculentas cultivados em Manaus</h1>
+      <p>Mudas de espécies que aguentam o calor e a umidade da cidade, com orientação de luz e rega junto com cada pedido.</p>
+      <div class="acoes">
+        <a class="botao" href="#mudas">Ver as mudas</a>
+        <a class="botao leve" href="#cuidados">Como cuidar</a>
       </div>
-    </section>
+    </div>
+    <svg class="vaso entra" viewBox="0 0 200 240" role="img" aria-label="Desenho de um cacto em um vaso de barro">
+      <path d="M100 40c-14 0-22 10-22 24v92h44V64c0-14-8-24-22-24z" fill="#2f6b4f"/>
+      <path d="M78 110H58c-10 0-16-6-16-16V76c0-6 10-6 10 0v16c0 4 2 6 6 6h20z" fill="#3d8562"/>
+      <path d="M122 96h18c4 0 6-2 6-6V66c0-6 10-6 10 0v24c0 10-6 16-16 16h-18z" fill="#3d8562"/>
+      <path d="M100 48v100M90 60v84M110 60v84" stroke="#1f4a37" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>
+      <path d="M52 150h96l-12 76H64z" fill="#c9694a"/>
+      <rect x="46" y="140" width="108" height="20" rx="8" fill="#a8512f"/>
+      <circle cx="100" cy="36" r="7" fill="#e8a58a"/>
+    </svg>
+  </section>
 
-    <section class="secao-cuidados" id="cuidados">
-      <h2>Cuidados simples para plantas felizes</h2>
-      <div class="cuidados-lista">
-        <div class="cuidado-item">
-          <h3>Luz</h3>
-          <p>A maioria dos cactos prefere luz indireta ou sol da manhã. Suculentas como a Graptopetalum apreciam algumas horas de sol direto, mas evite o sol forte do meio-dia.</p>
+  <section id="mudas">
+    <h2>Mudas à venda</h2>
+    <div class="grade">
+      <article class="cartao">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#cfe0c4"/><path d="M32 14c-8 0-12 8-12 18v14h24V32c0-10-4-18-12-18z" fill="#2f6b4f"/><path d="M32 18v28M26 22v24M38 22v24" stroke="#cfe0c4" stroke-width="1.5"/><circle cx="32" cy="12" r="4" fill="#c9694a"/></svg>
+        <h3>Echinopsis subdenudata</h3>
+        <p class="nome-sci">Cacto de flor grande</p>
+        <p>Forma redonda e flores brancas que abrem à noite. Gosta de luz forte sem sol direto o dia todo.</p>
+        <div class="detalhe">
+          <span class="preco">Preço: [CONFIRMAR]</span>
+          <a class="botao zap" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20a%20muda%20Echinopsis%20subdenudata">Pedir pelo WhatsApp</a>
         </div>
-        <div class="cuidado-item">
-          <h3>Rega</h3>
-          <p>Regue apenas quando a terra estiver completamente seca. No inverno, espere mais tempo entre as regas. Melhor regar menos do que excesso.</p>
+      </article>
+      <article class="cartao">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f0d2bd"/><g fill="#7fa58f"><ellipse cx="32" cy="22" rx="6" ry="12"/><ellipse cx="22" cy="34" rx="6" ry="12" transform="rotate(-60 22 34)"/><ellipse cx="42" cy="34" rx="6" ry="12" transform="rotate(60 42 34)"/><ellipse cx="26" cy="44" rx="5" ry="10" transform="rotate(-150 26 44)"/><ellipse cx="38" cy="44" rx="5" ry="10" transform="rotate(150 38 44)"/></g><circle cx="32" cy="34" r="5" fill="#c9694a"/></svg>
+        <h3>Graptopetalum paraguayense</h3>
+        <p class="nome-sci">Suculenta em roseta</p>
+        <p>Folhas cinza-azuladas, grossas, que guardam água. Boa para vaso suspenso e para quem esquece de regar.</p>
+        <div class="detalhe">
+          <span class="preco">Preço: [CONFIRMAR]</span>
+          <a class="botao zap" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20a%20muda%20Graptopetalum%20paraguayense">Pedir pelo WhatsApp</a>
         </div>
-        <div class="cuidado-item">
-          <h3>Vaso e terra</h3>
-          <p>Use vasos com furos de drenagem e terra específica para suculentas. Uma mistura com areia grossa ou perlita ajuda a evitar apodrecimento.</p>
+      </article>
+      <article class="cartao">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#cfe0c4"/><circle cx="32" cy="34" r="15" fill="#3d8562"/><g stroke="#faf7ee" stroke-width="1.6" stroke-linecap="round"><path d="M32 22v4M32 42v4M20 34h4M40 34h4M24 26l3 3M37 39l3 3M40 26l-3 3M27 39l-3 3"/></g><circle cx="32" cy="34" r="4" fill="#e8a58a"/></svg>
+        <h3>Mammillaria elongata</h3>
+        <p class="nome-sci">Cacto de dedinhos</p>
+        <p>Hastes finas cobertas de espinhos curtos, que formam touceira. Cabe em vaso pequeno na janela.</p>
+        <div class="detalhe">
+          <span class="preco">Preço: [CONFIRMAR]</span>
+          <a class="botao zap" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20a%20muda%20Mammillaria%20elongata">Pedir pelo WhatsApp</a>
         </div>
+      </article>
+      <article class="cartao">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f0d2bd"/><path d="M14 20q18 4 20 26" stroke="#2f6b4f" stroke-width="2" fill="none"/><g fill="#3d8562"><circle cx="18" cy="22" r="5"/><circle cx="27" cy="27" r="5"/><circle cx="32" cy="36" r="5"/><circle cx="34" cy="46" r="5"/></g></svg>
+        <h3>Senecio rowleyanus</h3>
+        <p class="nome-sci">Colar-de-pérolas</p>
+        <p>Ramas caídas cheias de bolinhas verdes. Pede vaso suspenso, luz clara e terra bem drenada.</p>
+        <div class="detalhe">
+          <span class="preco">Preço: [CONFIRMAR]</span>
+          <a class="botao zap" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20a%20muda%20Senecio%20rowleyanus">Pedir pelo WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="cuidados">
+    <h2>Cuidados com cacto e suculenta no clima de Manaus</h2>
+    <div class="cuidados">
+      <div class="painel">
+        <dl>
+          <div><dt>Luz</dt><dd>Claridade forte, de preferência sol da manhã. Sol de meio-dia atrás de vidro pode queimar a folha.</dd></div>
+          <div><dt>Rega</dt><dd>Só quando a terra estiver seca por inteiro. Na época de chuva, com o ar úmido, o intervalo fica maior.</dd></div>
+          <div><dt>Vaso e terra</dt><dd>Vaso com furo no fundo e substrato para suculentas, com areia grossa. Prato com água parada apodrece a raiz.</dd></div>
+        </dl>
       </div>
-    </section>
+      <ol class="passos">
+        <li><strong>Chegou a muda</strong>Deixe a planta uma semana em lugar claro e sem regar.</li>
+        <li><strong>Troca de vaso</strong>Use luva grossa ou jornal dobrado para segurar o cacto sem se espetar.</li>
+        <li><strong>Folha mole ou amarela</strong>Quase sempre é água demais. Segure a rega e confira a drenagem.</li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="secao-contato" id="contato">
-      <h2>Levar uma planta para casa</h2>
-      <p>As mudas estão prontas para transplantar. Escolha a que combina com seu espaço e leve um pouco da natureza para perto de você.</p>
-      <a href="https://wa.me/5592999999999?text=Olá, quero saber mais sobre as mudas" class="botao-whatsapp">Falar no WhatsApp</a>
-    </section>
-  </main>
+  <section class="contato" id="contato">
+    <h2>Pedidos e dúvidas pelo WhatsApp</h2>
+    <p>Diga qual muda você quer e em que tipo de lugar ela vai ficar. A resposta vem com preço, disponibilidade e forma de entrega em Manaus.</p>
+    <a class="botao zap" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20saber%20das%20mudas%20da%20Espinho%20Verde">Chamar no WhatsApp</a>
+    <p class="aviso">Número de WhatsApp: [CONFIRMAR]. Endereço e horário de retirada: [CONFIRMAR].</p>
+  </section>
+</main>
 
-  <footer>
-    <p>Espinho Verde | Cactos e suculentas de Manaus</p>
-  </footer>
+<footer>Espinho Verde, cactos e suculentas de Manaus</footer>
 
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.secao-abertura, .secao-mudas, .secao-cuidados, .secao-contato').forEach(el => {
-      observer.observe(el);
-    });
-  </script>
+<script>
+requestAnimationFrame(function(){document.querySelectorAll(".entra").forEach(function(e,n){setTimeout(function(){e.classList.add("visivel")},n*150)})});
+</script>
 </body>
 </html>
