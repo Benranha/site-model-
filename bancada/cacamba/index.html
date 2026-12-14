@@ -1,154 +1,256 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caçamba Manaus - Aluguel de Caçambas para Entulho</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caçamba de entulho em Manaus: tamanhos, regras e orçamento</title>
+<meta name="description" content="Aluguel de caçamba de entulho em Manaus. Veja os tamanhos, o que pode e o que não pode jogar, os bairros atendidos e peça um orçamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --destaque:#c2571a;
+  --destaque-escuro:#9a4212;
+  --apoio:#2f5d50;
+  --fundo:#f6efe4;
+  --papel:#fcf8f1;
+  --texto:#33261c;
+  --texto-suave:#6a5848;
+  --linha:#c9b8a2;
+  --fonte-titulo:'Fraunces','Playfair Display',Georgia,serif;
+  --fonte-texto:'Plus Jakarta Sans','IBM Plex Sans',system-ui,sans-serif;
+  --raio:28px;
+  --espaco:clamp(16px,4vw,32px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--fonte-texto);font-size:1rem;line-height:1.65;background:var(--fundo);color:var(--texto);overflow-x:hidden;position:relative}
+a{color:var(--destaque-escuro)}
+a:hover{color:var(--apoio)}
+:focus-visible{outline:3px solid var(--apoio);outline-offset:3px}
+
+.mancha{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+.mancha-1{width:360px;height:360px;background:#e9a56f;opacity:.45;top:40px;right:-120px}
+.mancha-2{width:320px;height:320px;background:#9cc3b3;opacity:.4;top:1100px;left:-140px}
+.mancha-3{width:340px;height:340px;background:#e9a56f;opacity:.3;top:2200px;right:-140px}
+
+.topo{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 20px;border-radius:999px;background:rgba(252,248,241,.82);backdrop-filter:blur(12px);border:1px solid var(--linha);max-width:960px;margin:0 auto}
+.logo{font-family:var(--fonte-titulo);font-weight:700;font-size:1.1rem;color:var(--texto);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.topo nav{display:none}
+.topo nav ul{display:flex;list-style:none;gap:4px}
+.topo nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--texto);font-weight:500}
+.topo nav a:hover{background:#eadcc8;color:var(--destaque-escuro)}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:0;background:var(--destaque);color:#fff;font:700 1rem var(--fonte-texto);text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(194,87,26,.35);transition:transform .2s,background .2s}
+.botao:hover{background:var(--destaque-escuro);color:#fff;transform:translateY(-2px)}
+.topo .botao{min-height:44px;padding:0 18px;box-shadow:none}
+
+main{max-width:1000px;margin:0 auto;padding:0 var(--espaco)}
+section{padding:clamp(40px,8vw,72px) 0}
+h1,h2,h3{font-family:var(--fonte-titulo);line-height:1.15;color:var(--texto)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:20px}
+h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--destaque);margin-top:12px}
+h3{font-size:1.4rem;margin-bottom:8px}
+.intro{color:var(--texto-suave);max-width:60ch;margin-bottom:28px}
+
+.abertura{padding-top:clamp(120px,22vw,190px);display:grid;gap:32px;align-items:center}
+.abertura h1{font-size:clamp(2.3rem,8vw,4.2rem);letter-spacing:-.02em;margin-bottom:18px;animation:entra .7s both}
+.abertura p{font-size:1.15rem;color:var(--texto-suave);max-width:48ch;margin-bottom:28px;animation:entra .7s .15s both}
+.abertura .botao{animation:entra .7s .3s both}
+.painel{border-radius:var(--raio);padding:28px;background:var(--apoio);color:#e3efe9;box-shadow:0 18px 40px rgba(47,93,80,.28);transform:rotate(-1.5deg)}
+.painel svg{width:100%;max-width:280px;display:block;margin:0 auto 16px}
+.painel p{font-size:1rem;margin:0;color:#e3efe9;animation:none}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.grade{display:grid;gap:20px}
+.cartao{background:var(--papel);border-radius:var(--raio);padding:28px;box-shadow:0 10px 26px rgba(80,50,20,.08)}
+.cartao h3{padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed var(--linha)}
+.cartao p{color:var(--texto-suave);margin-bottom:14px}
+.cartao ul{padding-left:20px}
+.cartao li{margin-bottom:6px}
+.cartao-verde{background:var(--apoio);color:#e3efe9}
+.cartao-verde h3{color:#f1f7f4;border-color:rgba(227,239,233,.4)}
+.cartao-claro h3{color:var(--destaque-escuro)}
+.medida{font-size:2.2rem;color:var(--destaque-escuro)}
+.cartao-verde .medida{color:#f1c9a5}
+.cartao-verde p{color:#e3efe9}
+.aviso{margin-top:24px;padding:16px 20px;border:1px dashed var(--linha);border-radius:20px;color:var(--texto-suave)}
+
+form{background:var(--papel);border-radius:36px;padding:clamp(22px,5vw,40px);box-shadow:0 14px 34px rgba(80,50,20,.1);display:grid;gap:18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:12px 16px;font:1rem var(--fonte-texto);color:var(--texto);background:#fff9ef;border:1px solid var(--linha);border-radius:16px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--apoio);outline-offset:1px;border-color:var(--apoio)}
+form .botao{width:100%}
+.retorno{font-weight:500;color:var(--apoio)}
+
+footer{margin-top:24px;padding:36px var(--espaco);background:var(--texto);color:#e8d9c5;text-align:center}
+footer p+p{margin-top:6px}
+
+@media(min-width:820px){
+  .topo{left:24px;right:24px}
+  .topo nav{display:block}
+  .abertura{grid-template-columns:1.3fr 1fr}
+  .grade-3{grid-template-columns:repeat(3,1fr)}
+  .grade-2{grid-template-columns:1fr 1fr}
+  .grade-2 .cartao:nth-child(2){margin-top:32px}
+  .grade-3 .cartao:nth-child(2){margin-top:24px}
+  form{grid-template-columns:1fr 1fr}
+  form .largo{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="logo">Caçamba Manaus</a>
-    <nav>
-      <ul>
-        <li><a href="#tamanhos">Tamanhos</a></li>
-        <li><a href="#oque-pode">O que pode</a></li>
-        <li><a href="#bairros">Bairros</a></li>
-        <li><a href="#orcamento">Orçamento</a></li>
-      </ul>
-    </nav>
-  </header>
+<div class="mancha mancha-1"></div>
+<div class="mancha mancha-2"></div>
+<div class="mancha mancha-3"></div>
 
-  <section class="hero">
-    <h1>Aluguel de Caçambas para Entulho em Manaus</h1>
-    <p>Entregamos caçambas de 1,5m³ a 6m³ para construção, reforma e limpeza. Atendemos toda a cidade com agilidade e segurança.</p>
-    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
-  </section>
+<header class="topo">
+  <a href="#inicio" class="logo">Caçamba Manaus</a>
+  <nav aria-label="Seções">
+    <ul>
+      <li><a href="#tamanhos">Tamanhos</a></li>
+      <li><a href="#regras">O que pode</a></li>
+      <li><a href="#bairros">Bairros</a></li>
+    </ul>
+  </nav>
+  <a href="#orcamento" class="botao">Orçamento</a>
+</header>
 
-  <section id="tamanhos">
-    <h2>Tamanhos de Caçambas</h2>
-    <p>Escolha o tamanho ideal para o seu projeto:</p>
-    <div class="grid">
-      <div class="card">
-        <h3>1,5 m³</h3>
-        <p>Ideal para pequenos projetos de limpeza e reforma.</p>
-        <ul>
-          <li>Peso máximo: 1,5 toneladas</li>
-          <li>Duração: até 3 dias</li>
-          <li>Medidas: 2,5 x 1,2 x 1,2 m</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>3 m³</h3>
-        <p>Perfeito para projetos médios de construção e reforma.</p>
-        <ul>
-          <li>Peso máximo: 3 toneladas</li>
-          <li>Duração: até 5 dias</li>
-          <li>Medidas: 3 x 1,5 x 1,5 m</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>6 m³</h3>
-        <p>Para grandes projetos de construção civil e demolição.</p>
-        <ul>
-          <li>Peso máximo: 6 toneladas</li>
-          <li>Duração: até 7 dias</li>
-          <li>Medidas: 4 x 2 x 2 m</li>
-        </ul>
-      </div>
+<main id="inicio">
+  <section class="abertura">
+    <div>
+      <h1>Caçamba de entulho para a sua obra em Manaus</h1>
+      <p>Escolha o tamanho, diga o bairro e receba o orçamento. Serve para reforma, construção e limpeza de terreno.</p>
+      <a href="#orcamento" class="botao">Pedir orçamento</a>
+    </div>
+    <div class="painel">
+      <svg viewBox="0 0 280 150" role="img" aria-label="Desenho de uma caçamba de entulho">
+        <path d="M30 40h220l-26 80H56z" fill="#f6efe4"/>
+        <path d="M30 40h220" stroke="#c2571a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M95 55l8 55M140 55v55M185 55l-8 55" stroke="#c9b8a2" stroke-width="3" stroke-dasharray="6 6"/>
+        <circle cx="80" cy="132" r="10" fill="#33261c"/>
+        <circle cx="200" cy="132" r="10" fill="#33261c"/>
+      </svg>
+      <p>Valores, prazos e área de entrega marcados com [CONFIRMAR] ainda precisam ser informados pela empresa.</p>
     </div>
   </section>
 
-  <section id="oque-pode">
-    <h2>O que pode e não pode jogar</h2>
-    <p>Para evitar multas e problemas na destinação final, siga estas regras:</p>
-    <div class="grid">
-      <div class="card">
-        <h3>O que pode</h3>
+  <section id="tamanhos">
+    <h2>Tamanhos de caçamba</h2>
+    <p class="intro">Três opções para cada porte de obra. Medidas e capacidade exatas: [CONFIRMAR].</p>
+    <div class="grade grade-3">
+      <article class="cartao">
+        <p class="medida">Pequena</p>
+        <h3>Limpeza e pequenas reformas</h3>
+        <p>Para trocar um piso, derrubar um muro baixo ou esvaziar um quintal.</p>
+        <ul><li>Capacidade: [CONFIRMAR]</li><li>Prazo de uso: [CONFIRMAR]</li></ul>
+      </article>
+      <article class="cartao cartao-verde">
+        <p class="medida">Média</p>
+        <h3>Reforma de casa</h3>
+        <p>Cabe o entulho de um banheiro, uma cozinha ou uma laje pequena.</p>
+        <ul><li>Capacidade: [CONFIRMAR]</li><li>Prazo de uso: [CONFIRMAR]</li></ul>
+      </article>
+      <article class="cartao">
+        <p class="medida">Grande</p>
+        <h3>Obra e demolição</h3>
+        <p>Para construção de casa, demolição e obras com muito material.</p>
+        <ul><li>Capacidade: [CONFIRMAR]</li><li>Prazo de uso: [CONFIRMAR]</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="regras">
+    <h2>O que pode e o que não pode jogar</h2>
+    <p class="intro">Misturar o que não deve estraga a destinação do entulho e pode gerar cobrança extra [CONFIRMAR].</p>
+    <div class="grade grade-2">
+      <article class="cartao cartao-claro">
+        <h3>Pode jogar</h3>
         <ul>
-          <li>Entulho de construção (telhas, tijolos, madeira)</li>
-          <li>Resíduos de reforma (drywall, pisos)</li>
-          <li>Restos de móveis (sem metal)</li>
-          <li>Plantas e folhas secas</li>
+          <li>Tijolo, telha, concreto e argamassa</li>
+          <li>Restos de piso, azulejo e gesso</li>
+          <li>Madeira de obra e móveis velhos</li>
+          <li>Galhos e folhas secas</li>
         </ul>
-      </div>
-      <div class="card">
-        <h3>O que não pode</h3>
+      </article>
+      <article class="cartao">
+        <h3>Não pode jogar</h3>
         <ul>
-          <li>Materiais perigosos (óleo, tintas)</li>
-          <li>Eletrodomésticos</li>
-          <li>Resíduos hospitalares</li>
-          <li>Metais e materiais recicláveis</li>
+          <li>Tinta, solvente, óleo e produtos químicos</li>
+          <li>Lixo de casa e restos de comida</li>
+          <li>Resíduo de hospital e clínica</li>
+          <li>Pilha, bateria, lâmpada e amianto</li>
         </ul>
-      </div>
+      </article>
     </div>
   </section>
 
   <section id="bairros">
-    <h2>Bairros Atendidos</h2>
-    <p>Atendemos toda a Zona Norte e Zona Sul de Manaus. Confira os bairros:</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Zona Norte</h3>
-        <ul>
-          <li>Centro</li>
-          <li>Parque das Nações</li>
-          <li>Itaipu</li>
-          <li>Novo Horizonte</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Zona Sul</h3>
-        <ul>
-          <li>Alvorada</li>
-          <li>Coqueiral</li>
-          <li>Manaus</li>
-          <li>Setor Industrial</li>
-        </ul>
-      </div>
+    <h2>Bairros atendidos</h2>
+    <p class="intro">Lista de bairros ainda não informada pela empresa: [CONFIRMAR]. Se o seu não aparecer, peça o orçamento mesmo assim e diga onde fica a obra.</p>
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>Região de entrega</h3>
+        <p>Manaus, Amazonas. Zonas e bairros: [CONFIRMAR].</p>
+      </article>
+      <article class="cartao">
+        <h3>Taxa por distância</h3>
+        <p>Cobrança de frete por bairro: [CONFIRMAR].</p>
+      </article>
     </div>
   </section>
 
   <section id="orcamento">
-    <h2>Solicitar Orçamento</h2>
-    <p>Preencha o formulário abaixo e nossa equipe entrará em contato para calcular o valor do aluguel com base no tamanho da caçamba e localização.</p>
-    <form>
+    <h2>Pedir orçamento</h2>
+    <p class="intro">Conte o tamanho que você imagina e onde fica a obra. O retorno vem pelo telefone que você informar.</p>
+    <form id="form-orcamento">
       <div>
-        <label for="nome">Nome Completo</label>
-        <input type="text" id="nome" required>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required>
       </div>
       <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" required>
+        <label for="telefone">Telefone com DDD</label>
+        <input type="tel" id="telefone" name="telefone" autocomplete="tel" required>
       </div>
       <div>
-        <label for="telefone">Telefone</label>
-        <input type="tel" id="telefone" required>
-      </div>
-      <div>
-        <label for="tamanho">Tamanho da Caçamba</label>
-        <select id="tamanho" required>
-          <option value="">Selecione</option>
-          <option value="1,5 m³">1,5 m³</option>
-          <option value="3 m³">3 m³</option>
-          <option value="6 m³">6 m³</option>
+        <label for="tamanho">Tamanho da caçamba</label>
+        <select id="tamanho" name="tamanho" required>
+          <option value="">Escolha um tamanho</option>
+          <option>Pequena</option>
+          <option>Média</option>
+          <option>Grande</option>
+          <option>Não sei, preciso de ajuda</option>
         </select>
       </div>
       <div>
-        <label for="bairro">Bairro</label>
-        <input type="text" id="bairro" required>
+        <label for="bairro">Bairro da obra</label>
+        <input type="text" id="bairro" name="bairro" required>
       </div>
-      <div>
-        <label for="descricao">Descrição do Projeto</label>
-        <textarea id="descricao" rows="4"></textarea>
+      <div class="largo">
+        <label for="descricao">O que vai jogar fora</label>
+        <textarea id="descricao" name="descricao" rows="4"></textarea>
       </div>
-      <button type="submit" class="btn">Enviar Solicitação</button>
+      <button type="submit" class="botao largo">Enviar pedido</button>
+      <p class="retorno largo" id="retorno" role="status"></p>
     </form>
   </section>
+</main>
 
-  <footer>
-    <p>&copy; 2023 Caçamba Manaus. Todos os direitos reservados.</p>
-    <p>Contato: [CONFIRMAR] | Endereço: [CONFIRMAR]</p>
-  </footer>
+<footer>
+  <p>Caçamba Manaus</p>
+  <p>Telefone: [CONFIRMAR] &middot; Endereço: [CONFIRMAR]</p>
+</footer>
+
+<script>
+document.getElementById('form-orcamento').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('retorno').textContent='Pedido anotado. O canal de envio ainda não foi configurado [CONFIRMAR].';
+});
+</script>
 </body>
 </html>
