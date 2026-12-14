@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Odontológica - Dr. Silva</title>
+  <style>
+    :root {
+      /* Cores */
+      --cor-principal: #3a5a7a;
+      --cor-destaque: #6b9cbf;
+      --cor-texto: #333;
+      --cor-fundo: #f8f9fa;
+      --cor-cards: #ffffff;
+      --cor-borda: #e0e0e0;
+
+      /* Fontes */
+      --fonte-titulo: 'DM Serif Display', serif;
+      --fonte-texto: 'Plus Jakarta Sans', sans-serif;
+
+      /* Espaçamento */
+      --espaco-xs: 4px;
+      --espaco-sm: 8px;
+      --espaco-md: 16px;
+      --espaco-lg: 24px;
+      --espaco-xl: 40px;
+      --espaco-xxl: 64px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fonte-texto);
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+      font-size: clamp(16px, 2vw, 18px);
+    }
+
+    /* Topo fixo */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      margin: var(--espaco-xs) var(--espaco-lg);
+      z-index: 1000;
+      padding: var(--espaco-md) 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--espaco-lg);
+    }
+
+    .logo {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--cor-principal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--espaco-lg);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cor-texto);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cor-destaque);
+    }
+
+    /* Seção de abertura */
+    .hero {
+      padding: var(--espaco-xxl) var(--espaco-lg) var(--espaco-xl);
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .hero h1 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: var(--espaco-md);
+      color: var(--cor-principal);
+    }
+    
+    .hero h1::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: var(--cor-destaque);
+      margin: var(--espaco-md) auto 0;
+      border-radius: 2px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto var(--espaco-xl);
+    }
+
+    .whatsapp-button {
+      display: inline-block;
+      background-color: var(--cor-destaque);
+      color: white;
+      padding: var(--espaco-md) var(--espaco-lg);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 6px 18px rgba(107, 156, 191, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      min-height: 44px;
+      min-width: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .whatsapp-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.05) 60%);
+      pointer-events: none;
+    }
+
+    .whatsapp-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(107, 156, 191, 0.4);
+    }
+
+    /* Seção de tratamentos */
+    .section-title {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      text-align: center;
+      margin: var(--espaco-xl) 0 var(--espaco-md);
+      color: var(--cor-principal);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: var(--cor-destaque);
+      margin: var(--espaco-md) auto 0;
+      border-radius: 2px;
+    }
+
+    .tratamentos {
+      max-width: 1100px;
+      margin: 0 auto var(--espaco-xxl);
+      padding: 0 var(--espaco-lg);
+    }
+
+    .tratamentos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--espaco-lg);
+    }
+
+    .tratamento-card {
+      background-color: var(--cor-cards);
+      border-radius: 12px;
+      padding: var(--espaco-lg);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 1px dashed var(--cor-borda);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tratamento-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.03) 60%);
+      pointer-events: none;
+    }
+
+    .tratamento-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tratamento-card h3 {
+      font-family: var(--fonte-titulo);
+      color: var(--cor-principal);
+      margin-bottom: var(--espaco-md);
+    }
+
+    /* Horário de atendimento */
+    .horario {
+      background-color: var(--cor-cards);
+      padding: var(--espaco-xl) var(--espaco-lg);
+      margin: var(--espaco-xl) 0;
+      border-radius: 12px;
+      max-width: 1100px;
+      margin: 0 auto var(--espaco-xxl);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .horario::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.03) 60%);
+      pointer-events: none;
+    }
+
+    .horario h2 {
+      font-family: var(--fonte-titulo);
+      color: var(--cor-principal);
+      margin-bottom: var(--espaco-md);
+    }
+
+    .horario ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .horario li {
+      padding: var(--espaco-sm) 0;
+      border-bottom: 1px dashed var(--cor-borda);
+    }
+
+    .horario li:last-child {
+      border-bottom: none;
+    }
+
+    /* Como chegar */
+    .como-chegar {
+      max-width: 1100px;
+      margin: 0 auto var(--espaco-xxl);
+      padding: 0 var(--espaco-lg);
+      position: relative;
+    }
+    
+    .como-chegar::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(58, 90, 122, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .como-chegar::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(107, 156, 191, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .mapa {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #e0f7fa, #bbdefb);
+      border-radius: 12px;
+      margin: var(--espaco-xl) 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cor-principal);
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mapa::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 10 L90 90 M90 10 L10 90' stroke='%233a5a7a' stroke-width='1' opacity='0.2'/%3E%3C/svg%3E");
+      background-size: 20px 20px;
+    }
+
+    .mapa svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--cor-principal);
+      color: white;
+      padding: var(--espaco-xl) var(--espaco-lg);
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-content h3 {
+      font-family: var(--fonte-titulo);
+      margin-bottom: var(--espaco-md);
+    }
+
+    .footer-content p {
+      margin-bottom: var(--espaco-md);
+    }
+
+    .footer-whatsapp {
+      display: inline-block;
+      background-color: var(--cor-destaque);
+      color: white;
+      padding: var(--espaco-md) var(--espaco-lg);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: var(--espaco-md);
+      box-shadow: 0 6px 18px rgba(107, 156, 191, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 44px;
+      min-width: 44px;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+    }
+    
+    .footer-whatsapp::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(58, 90, 122, 0.05) 60%);
+      pointer-events: none;
+    }
+
+    .footer-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(107, 156, 191, 0.4);
+    }
+
+    /* Botão WhatsApp fixo */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--cor-destaque);
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(107, 156, 191, 0.4);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+      font-size: 1.5rem;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* Animações */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    
+    .tratamento-card {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+    
+    .tratamento-card:nth-child(1) { animation-delay: 0.6s; }
+    .tratamento-card:nth-child(2) { animation-delay: 0.7s; }
+    .tratamento-card:nth-child(3) { animation-delay: 0.8s; }
+    .tratamento-card:nth-child(4) { animation-delay: 0.9s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      section {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+      }
+
+      .hero p {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+      }
+
+      .tratamentos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .whatsapp-button,
+      .footer-whatsapp,
+      .whatsapp-float {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .mapa p,
+      .como-chegar p {
+        font-size: clamp(1rem, 4vw, 1.1rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topo fixo -->
+  <header>
+    <nav>
+      <div class="logo">Dr. Silva</div>
+      <div class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#horario">Horário</a>
+        <a href="#como-chegar">Como Chegar</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Seção de abertura -->
+  <section id="inicio" class="hero">
+    <h1>Clínica Odontológica Especializada</h1>
+    <p>Serviços de qualidade com tecnologia de ponta, para uma saúde bucal impecável em Manaus.</p>
+    <a href="https://wa.me/5592999999999" target="_blank" class="whatsapp-button">Agendar Consulta</a>
+  </section>
+
+  <!-- Seção de tratamentos -->
+  <section id="tratamentos" class="tratamentos">
+    <h2 class="section-title">Nossos Tratamentos</h2>
+    <div class="tratamentos-grid">
+      <div class="tratamento-card">
+        <h3>Limpeza Dental</h3>
+        <p>Manutenção preventiva para garantir a saúde bucal e prevenir doenças.</p>
+      </div>
+      <div class="tratamento-card">
+        <h3>Restauração</h3>
+        <p>Tratamento para reparar dentes danificados com materiais biocompatíveis.</p>
+      </div>
+      <div class="tratamento-card">
+        <h3>Ortodontia</h3>
+        <p>Correção da posição dos dentes com aparelhos ortodônticos modernos.</p>
+      </div>
+      <div class="tratamento-card">
+        <h3>Implantes</h3>
+        <p>Solução definitiva para substituição de dentes ausentes com alta durabilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horário de atendimento -->
+  <section id="horario" class="horario">
+    <h2>Horário de Atendimento</h2>
+    <ul>
+      <li>Segunda a Sexta: 8h às 18h</li>
+      <li>Sábado: 8h às 12h</li>
+      <li>Domingo: Fechado</li>
+    </ul>
+  </section>
+
+  <!-- Como chegar -->
+  <section id="como-chegar" class="como-chegar">
+    <h2 class="section-title">Como Chegar</h2>
+    <div class="mapa">
+      <p>Mapa da Clínica Odontológica Dr. Silva</p>
+    </div>
+    <p><strong>Endereço:</strong> Rua das Flores, 123 - Centro, Manaus/AM</p>
+    <p><strong>Telefone:</strong> (92) 99999-9999</p>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="footer-content">
+      <h3>Clínica Odontológica Dr. Silva</h3>
+      <p>Rua das Flores, 123 - Centro, Manaus/AM</p>
+      <p>(92) 99999-9999</p>
+      <a href="https://wa.me/5592999999999" target="_blank" class="footer-whatsapp">WhatsApp</a>
+    </div>
+  </footer>
+
+  <!-- Botão WhatsApp fixo -->
+  <a href="https://wa.me/5592999999999" target="_blank" class="whatsapp-float">💬</a>
+</body>
+</html>
