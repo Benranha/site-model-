@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caçamba Manaus - Aluguel de Caçambas para Entulho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Caçamba Manaus</a>
+    <nav>
+      <ul>
+        <li><a href="#tamanhos">Tamanhos</a></li>
+        <li><a href="#oque-pode">O que pode</a></li>
+        <li><a href="#bairros">Bairros</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Aluguel de Caçambas para Entulho em Manaus</h1>
+    <p>Entregamos caçambas de 1,5m³ a 6m³ para construção, reforma e limpeza. Atendemos toda a cidade com agilidade e segurança.</p>
+    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+  </section>
+
+  <section id="tamanhos">
+    <h2>Tamanhos de Caçambas</h2>
+    <p>Escolha o tamanho ideal para o seu projeto:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1,5 m³</h3>
+        <p>Ideal para pequenos projetos de limpeza e reforma.</p>
+        <ul>
+          <li>Peso máximo: 1,5 toneladas</li>
+          <li>Duração: até 3 dias</li>
+          <li>Medidas: 2,5 x 1,2 x 1,2 m</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 m³</h3>
+        <p>Perfeito para projetos médios de construção e reforma.</p>
+        <ul>
+          <li>Peso máximo: 3 toneladas</li>
+          <li>Duração: até 5 dias</li>
+          <li>Medidas: 3 x 1,5 x 1,5 m</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6 m³</h3>
+        <p>Para grandes projetos de construção civil e demolição.</p>
+        <ul>
+          <li>Peso máximo: 6 toneladas</li>
+          <li>Duração: até 7 dias</li>
+          <li>Medidas: 4 x 2 x 2 m</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="oque-pode">
+    <h2>O que pode e não pode jogar</h2>
+    <p>Para evitar multas e problemas na destinação final, siga estas regras:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>O que pode</h3>
+        <ul>
+          <li>Entulho de construção (telhas, tijolos, madeira)</li>
+          <li>Resíduos de reforma (drywall, pisos)</li>
+          <li>Restos de móveis (sem metal)</li>
+          <li>Plantas e folhas secas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O que não pode</h3>
+        <ul>
+          <li>Materiais perigosos (óleo, tintas)</li>
+          <li>Eletrodomésticos</li>
+          <li>Resíduos hospitalares</li>
+          <li>Metais e materiais recicláveis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="bairros">
+    <h2>Bairros Atendidos</h2>
+    <p>Atendemos toda a Zona Norte e Zona Sul de Manaus. Confira os bairros:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Zona Norte</h3>
+        <ul>
+          <li>Centro</li>
+          <li>Parque das Nações</li>
+          <li>Itaipu</li>
+          <li>Novo Horizonte</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Zona Sul</h3>
+        <ul>
+          <li>Alvorada</li>
+          <li>Coqueiral</li>
+          <li>Manaus</li>
+          <li>Setor Industrial</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="orcamento">
+    <h2>Solicitar Orçamento</h2>
+    <p>Preencha o formulário abaixo e nossa equipe entrará em contato para calcular o valor do aluguel com base no tamanho da caçamba e localização.</p>
+    <form>
+      <div>
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div>
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" required>
+      </div>
+      <div>
+        <label for="tamanho">Tamanho da Caçamba</label>
+        <select id="tamanho" required>
+          <option value="">Selecione</option>
+          <option value="1,5 m³">1,5 m³</option>
+          <option value="3 m³">3 m³</option>
+          <option value="6 m³">6 m³</option>
+        </select>
+      </div>
+      <div>
+        <label for="bairro">Bairro</label>
+        <input type="text" id="bairro" required>
+      </div>
+      <div>
+        <label for="descricao">Descrição do Projeto</label>
+        <textarea id="descricao" rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn">Enviar Solicitação</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2023 Caçamba Manaus. Todos os direitos reservados.</p>
+    <p>Contato: [CONFIRMAR] | Endereço: [CONFIRMAR]</p>
+  </footer>
+</body>
+</html>
